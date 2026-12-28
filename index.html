@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>庫存複盤</title>
-<meta name="description" content="每天 5 分鐘，看懂自己庫存的盤後 APP。三大法人買賣超整理成燈號，附總經解析與個股焦點。">
+<meta name="description" content="每天 5 分鐘，看懂自己庫存的盤後 APP。三大法人的動向整理成燈號，附總經解析與個股焦點。">
 <meta property="og:title" content="庫存複盤">
 <meta property="og:description" content="每天 5 分鐘，看懂自己庫存的盤後 APP">
 <meta property="og:image" content="cover.png">
@@ -552,7 +552,7 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
   <p class="nextup" id="nextup"></p>
   <div class="mine-h"><small class="eyebrow">我的庫存</small>
   <h1 id="ht">今天的庫存複盤</h1>
-  <p id="hs">三大法人買賣超整理成燈號，先看需要注意的幾檔。</p>
+  <p id="hs">三大法人的動向整理成燈號，先看需要注意的幾檔。</p>
   <div class="meter" id="meter" role="group" aria-label="燈號分布，點一段看是哪幾檔"></div>
   <div class="legend" id="legend"></div>
   <div class="pick" id="pick" hidden></div>
@@ -619,19 +619,20 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
  </section>
 
  <section id="flow" data-v="stocks">
-  <h2>法人買最多、賣最多的 ETF</h2>
-  <p class="lead" id="flowLead">12/23 三大法人買賣超（張），只列出在你庫存裡的。這天賣最多的是主動中信台灣收益（00406A），約 108.7 萬張。</p>
+  <h2>法人布局最多、調節最多的 ETF</h2>
+  <p class="lead" id="flowLead">12/23 三大法人買賣動向（張），只列出在你庫存裡的。這天調節最多的是主動中信台灣收益（00406A），約 108.7 萬張。</p>
   <div id="fl" style="margin-top:12px"></div>
-  <p class="cap">紅色是買超、綠色是賣超。這是各檔各自的買賣方向，不代表錢從左邊流到右邊。</p>
+  <p class="cap">紅色是布局、綠色是調節。這是各檔各自的方向，不代表錢從左邊流到右邊。</p>
  </section>
 
  <section id="how" data-v="how">
   <h2>燈號怎麼判斷</h2>
-  <p class="lead">只看兩件事：最近三個交易日三大法人買賣超，以及今天的漲跌。</p>
+  <p class="lead">只看兩件事：最近三個交易日三大法人的動向，以及今天的漲跌。</p>
+  <p class="cap"><b>布局</b>是法人買進比賣出多（交易所稱為買超），<b>調節</b>是賣出比買進多（交易所稱為賣超）。</p>
   <div class="rules" id="rules"></div>
   <div class="panel tester">
    <h3 style="font-size:18px">自己試算一次</h3>
-   <p class="hint">輸入三大法人買賣超（張，賣超填負數）和今天漲跌，或點下面的範例。</p>
+   <p class="hint">輸入三大法人買賣動向（張，調節填負數）和今天漲跌，或點下面的範例。</p>
    <div class="row" id="pre"></div>
    <div class="tgrid">
     <label>今天<input id="t0" type="number" inputmode="numeric" class="num"></label>
@@ -646,8 +647,8 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
 </main>
 
 <footer class="wrap">
- <p>資料來源：臺灣證券交易所、櫃買中心公布的三大法人買賣超；預估殖利率為本工具整理的預估值（2026/12/17 擷取）。</p>
- <p>燈號、逐日買賣超、大盤和法人排行，在台股開盤日下午 4 點左右自動更新。總經、美股和個股焦點是 2026/12/27 整理的內容，不會自動更新。法人買賣超不等於 ETF 申購贖回，也不代表未來漲跌。</p>
+ <p>資料來源：臺灣證券交易所、櫃買中心公布的三大法人買賣動向；預估殖利率為本工具整理的預估值（2026/12/17 擷取）。</p>
+ <p>燈號、逐日買賣動向、大盤和法人排行，在台股開盤日下午 4 點左右自動更新。總經、美股和個股焦點是 2026/12/27 整理的內容，不會自動更新。法人的布局與調節不等於 ETF 申購贖回，也不代表未來漲跌。</p>
 </footer>
 <nav class="tab" aria-label="功能導覽">
  <button data-go="home" aria-current="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>今日</button>
@@ -667,15 +668,15 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
   <section class="gs" style="--i:1"><span class="gn">2</span><h4>清單會一直往下加</h4>
    <p>每加一檔就排到最後一行，下面附一句<b>重點</b>。不要的按 <b>×</b> 移除。</p>
    <div class="gv" aria-hidden="true">
-    <div class="gv-row"><i>1</i><span><b>006208 富邦台50</b><em>買超延續</em></span><span class="hl hl2">偏買</span><u>×</u></div>
-    <div class="gv-row new"><i>2</i><span><b>00941 中信上游半導體</b><em>短線偏強</em></span><span class="hl hl1">連買</span><u>×</u></div></div></section>
+    <div class="gv-row"><i>1</i><span><b>006208 富邦台50</b><em>布局延續</em></span><span class="hl hl2">布局</span><u>×</u></div>
+    <div class="gv-row new"><i>2</i><span><b>00941 中信上游半導體</b><em>短線偏強</em></span><span class="hl hl1">連續布局</span><u>×</u></div></div></section>
   <section class="gs" style="--i:2"><span class="gn">3</span><h4>看燈號，先挑要注意的</h4>
    <p>上方色條和數字卡是今天的燈號分布。<b>點數字或色條</b>，那幾檔就直接展開。</p>
    <div class="gv" aria-hidden="true">
     <div class="gv-m"><span style="flex:1;background:var(--warn)"></span><span style="flex:2;background:var(--buy)"></span><span style="flex:3;background:var(--buy2)"></span><span style="flex:5;background:var(--gray)"></span></div>
-    <dl class="gv-l"><dt><span class="tag t0">法人偏賣</span></dt><dd>法人連三天賣、股價又跌，或大漲時法人反而在賣</dd>
-     <dt><span class="tag t1">法人連買</span></dt><dd>法人連三天買超，股價小漲</dd>
-     <dt><span class="tag t2">法人偏買</span></dt><dd>今天和近三天合計都是買超</dd>
+    <dl class="gv-l"><dt><span class="tag t0">法人調節</span></dt><dd>法人連三天調節、股價也回檔，或大漲時法人反而在調節</dd>
+     <dt><span class="tag t1">連續布局</span></dt><dd>法人連三天布局，股價小漲</dd>
+     <dt><span class="tag t2">偏向布局</span></dt><dd>今天和近三天合計都偏布局</dd>
      <dt><span class="tag t3">沒有明顯訊號</span></dt><dd>方向不一致，可以晚點再看</dd></dl></div></section>
   <section class="gs" style="--i:3"><span class="gn">4</span><h4>點開一檔，看深入研究</h4>
    <p>可以看到燈號的理由、總經怎麼影響這一檔，還有配息參考。</p>
@@ -686,7 +687,7 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
   <div class="gtip" style="--i:5"><h4>小提醒</h4><ul>
    <li>目前只有台股和台灣掛牌的 ETF，美股查不到。</li>
    <li>數字和焦點以點開後的來源頁面為準。</li>
-   <li>燈號只整理法人買賣超，不代表未來漲跌，也不是買賣建議。</li>
+   <li>燈號只整理法人的動向，不代表未來漲跌，也不是買賣建議。</li>
    <li>庫存只存在這台裝置的瀏覽器裡。</li></ul></div>
   <button class="btn gend" id="gstart" type="button">開始新增持股</button>
  </div>
@@ -707,53 +708,53 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
 <script>
 {
 const S=[
- {n:'法人偏賣',c:'t0',col:'var(--warn)',rule:'連三天賣超且今天跌至少 1%；或今天大漲至少 3%，但今天和三天合計都在賣。'},
- {n:'法人連買',c:'t1',col:'var(--buy)',rule:'連三天買超，今天小漲（大於 0%、小於 2%）。'},
- {n:'法人偏買',c:'t2',col:'var(--buy2)',rule:'今天和三天合計都是買超，股價持平或上漲，但不符合「法人連買」。'},
+ {n:'法人調節',c:'t0',col:'var(--warn)',rule:'連三天調節且今天跌至少 1%；或今天大漲至少 3%，但今天和三天合計都在調節。'},
+ {n:'連續布局',c:'t1',col:'var(--buy)',rule:'連三天布局，今天小漲（大於 0%、小於 2%）。'},
+ {n:'偏向布局',c:'t2',col:'var(--buy2)',rule:'今天和三天合計都偏布局，股價持平或上漲，但不符合「連續布局」。'},
  {n:'沒有明顯訊號',c:'t3',col:'var(--gray)',rule:'不符合上面任何一項，或資料不足、過舊。'},
- {n:'美股',c:'t4',col:'var(--gray)',rule:'美股沒有台灣的三大法人買賣超，所以不給燈號，改看最新漲跌和焦點。'}];
+ {n:'美股',c:'t4',col:'var(--gray)',rule:'美股沒有台灣的三大法人買賣動向，所以不給燈號，改看最新漲跌和焦點。'}];
 // [代號,名稱,燈號,重點,說明,預估殖利率,比較]  比較: ['h',五年平均] 或 ['g',今年至今]
 const D=[
-['00941','中信上游半導體',1,'短線偏強','法人三天都買超，留意外資能否延續這股買氣。'],
-['00910','第一金太空衛星',1,'短線偏強','法人三天都買超，留意自營商能否延續這股買氣。'],
-['00988A','主動統一全球創新',1,'短線偏強','法人三天都買超，留意外資能否延續這股買氣。'],
+['00941','中信上游半導體',1,'短線偏強','法人三天都布局，留意外資能否延續這股買氣。'],
+['00910','第一金太空衛星',1,'短線偏強','法人三天都布局，留意自營商能否延續這股買氣。'],
+['00988A','主動統一全球創新',1,'短線偏強','法人三天都布局，留意外資能否延續這股買氣。'],
 ['0052','富邦科技',1,'股價略偏強但買賣分歧','自營商在買、外資在賣，先看賣壓會不會減輕。',2.29],
-['00690','兆豐藍籌30',1,'漲勢偏強但買氣放慢','法人三天都買超，若股價回落就看能否守住 61.15 元。',9.16,['h',7.22]],
-['00911','兆豐洲際半導體',2,'短線偏強','法人三天都買超，留意自營商能否延續這股買氣。',8.01],
+['00690','兆豐藍籌30',1,'漲勢偏強但買氣放慢','法人三天都布局，若股價回落就看能否守住 61.15 元。',9.16,['h',7.22]],
+['00911','兆豐洲際半導體',2,'短線偏強','法人三天都布局，留意自營商能否延續這股買氣。',8.01],
 ['00897','富邦基因免疫生技',2,'股價偏強','法人從賣轉買，接著看外資會不會繼續買。'],
-['00830','國泰費城半導體',2,'股價偏強、買盤跟上','外資買得最多，留意買超能否延續。',12.87,['h',6.96]],
-['00861','元大全球未來通訊',2,'漲勢偏強但買氣放慢','法人三天都買超，若股價回落就看能否守住 76.60 元。'],
-['00898','國泰基因免疫革命',2,'短線偏強','法人三天都買超，留意外資能否延續這股買氣。'],
-['00965','元大航太防衛科技',2,'短線偏強','法人三天都買超，留意外資能否延續這股買氣。'],
+['00830','國泰費城半導體',2,'股價偏強、買盤跟上','外資買得最多，留意布局能否延續。',12.87,['h',6.96]],
+['00861','元大全球未來通訊',2,'漲勢偏強但買氣放慢','法人三天都布局，若股價回落就看能否守住 76.60 元。'],
+['00898','國泰基因免疫革命',2,'短線偏強','法人三天都布局，留意外資能否延續這股買氣。'],
+['00965','元大航太防衛科技',2,'短線偏強','法人三天都布局，留意外資能否延續這股買氣。'],
 ['00949','復華日本龍頭',2,'股價略偏強','買盤比前一天弱，留意收盤能否守住 19.20 元。',16.01],
 ['00938','凱基優選30',2,'股價略偏強','買盤比前一天弱，留意收盤能否守住 22.78 元。',4.81],
-['006208','富邦台50',2,'買超延續','自營商買得最多，留意買超能否延續。',4.27,['h',2.70]],
+['006208','富邦台50',2,'布局延續','自營商買得最多，留意布局能否延續。',4.27,['h',2.70]],
 ['00981A','主動統一台股增長',3,'短線偏弱','外資在買卻沒把股價拉回來，先看能否止跌。',8.58],
-['00876','元大全球5G',3,'股價偏強、買盤回溫','法人近三天合計仍未買超，留意自營商會不會繼續買。'],
-['00920','富邦ESG綠色電力',3,'股價偏強但買盤轉弱','法人由買轉賣，留意自營商是否繼續賣超。',0.98],
+['00876','元大全球5G',3,'股價偏強、買盤回溫','法人近三天合計仍未布局，留意自營商會不會繼續買。'],
+['00920','富邦ESG綠色電力',3,'股價偏強但買盤轉弱','法人由買轉賣，留意自營商是否繼續調節。',0.98],
 ['00960','野村全球航運龍頭',3,'股價略偏強、買盤剛回來','法人只買回前一天賣出的一小部分，先看買氣能否延續。',3.50],
 ['00947','台新臺灣IC設計',3,'短線偏弱','外資在買卻沒把股價拉回來，先看能否止跌。',8.48],
 ['00894','中信小資高價30',3,'短線有轉弱跡象','法人從買轉賣，留意外資會不會繼續賣。',10.08,['h',5.08]],
-['00956','中信日經高股息',3,'股價偏強、賣壓明顯減輕','法人已連兩天減少賣超，接著看能否轉為買超。',6.20],
+['00956','中信日經高股息',3,'股價偏強、賣壓明顯減輕','法人已連兩天減少調節，接著看能否轉為布局。',6.20],
 ['00678','群益那斯達克生技',3,'股價略偏強但買賣分歧','外資在買、自營商在賣，先看賣壓會不會減輕。'],
-['00972','野村日本動能高息',3,'股價偏強、賣壓明顯減輕','法人已連兩天減少賣超，接著看能否轉為買超。',4.34],
-['00702','國泰標普低波高息',3,'股價略偏強','法人近三天合計仍未買超，留意買盤能否延續。',2.75],
+['00972','野村日本動能高息',3,'股價偏強、賣壓明顯減輕','法人已連兩天減少調節，接著看能否轉為布局。',4.34],
+['00702','國泰標普低波高息',3,'股價略偏強','法人近三天合計仍未布局，留意買盤能否延續。',2.75],
 ['00913','兆豐台灣晶圓製造',3,'短線偏弱','法人賣得比前一天多，先看外資賣壓能否減輕。',4.81],
 ['0056','元大高股息',3,'短線偏弱','法人賣得比前一天多，先看外資賣壓能否減輕。',8.98],
 ['00891','中信關鍵半導體',3,'短線偏弱','法人賣得比前一天多，先看自營商賣壓能否減輕。',15.70,['h',7.07]],
-['00939','統一台灣高息動能',3,'股價偏強但買盤轉弱','法人由買轉賣，留意外資是否繼續賣超。',3.59],
+['00939','統一台灣高息動能',3,'股價偏強但買盤轉弱','法人由買轉賣，留意外資是否繼續調節。',3.59],
 ['00935','野村臺灣新科技50',3,'短線偏弱','法人賣得比前一天多，先看外資賣壓能否減輕。',4.11],
 ['00927','群益半導體收益',3,'短線偏弱','法人賣得比前一天多，先看自營商賣壓能否減輕。',16.98],
-['00701','國泰股利精選30',3,'股價略偏強、買盤回溫','法人近三天合計仍未買超，留意自營商會不會繼續買。',4.21],
+['00701','國泰股利精選30',3,'股價略偏強、買盤回溫','法人近三天合計仍未布局，留意自營商會不會繼續買。',4.21],
 ['006203','元大MSCI台灣',3,'股價略偏強但賣壓變重','自營商賣得最多，留意收盤能否守住 163.45 元。',0.77,['g',0.69]],
-['00919','群益台灣精選高息',3,'股價略偏強','法人近三天合計仍未買超，留意買盤能否延續。',16.15],
+['00919','群益台灣精選高息',3,'股價略偏強','法人近三天合計仍未布局，留意買盤能否延續。',16.15],
 ['00878','國泰永續高股息',3,'短線偏弱','法人賣得比前一天多，先看自營商賣壓能否減輕。',10.53,['h',7.24]],
 ['0057','富邦摩台',3,'股價略偏弱','自營商在買卻沒把股價拉回來，先看能否止跌。',0.63],
-['0050','元大台灣50',3,'股價略偏強','法人近三天合計仍未買超，留意買盤能否延續。',0.67,['g',0.60]],
+['0050','元大台灣50',3,'股價略偏強','法人近三天合計仍未布局，留意買盤能否延續。',0.67,['g',0.60]],
 ['0053','元大科技市值',3,'短線偏弱','法人賣得比前一天多，先看自營商賣壓能否減輕。',12.15],
 ['00728','第一金工業30',3,'股價持平','自營商買進還沒推高股價，看看收盤能否站上 48.96 元。',4.31],
 ['00886','永豐美國科技',3,'強弱還不明朗','法人資料還沒補齊，等補齊再看買盤有沒有跟上。'],
-['00918','大華優利高填息30',3,'股價持平','自營商賣超也沒讓價格下跌，留意賣壓會不會減輕。',8.62]
+['00918','大華優利高填息30',3,'股價持平','自營商調節也沒讓價格下跌，留意賣壓會不會減輕。',8.62]
 ].map(a=>({code:a[0],name:a[1],s:a[2],head:a[3],text:a[4],est:a[5]??null,cmp:a[6]??null}));
 const BY=Object.fromEntries(D.map(d=>[d.code,d]));
 const DAYS=['12/18','12/17','12/16','12/15','12/14'];
@@ -774,7 +775,7 @@ const SRC={
  usw:['大叔美股筆記 12/26 週報','https://unclestocknotes.substack.com/p/20261226'],
  twx:['鉅亨網 12/24 台股收盤','https://news.cnyes.com/news/id/6703878'],
  tw23:['Yahoo 新聞 12/23 台股收盤','https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E9%81%AD%E9%99%8D%E8%A9%95-%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E5%8D%87%E7%B4%9A-%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB1396%E9%BB%9E%E5%A4%B1%E5%AE%883%E8%90%AC8-062705794.html'],
- fx24:['中央社 12/24 外資買賣超','https://www.cna.com.tw/news/afe/202612240300.aspx'],
+ fx24:['中央社 12/24 外資動向','https://www.cna.com.tw/news/afe/202612240300.aspx'],
  etf23:['CMoney 12/23 ETF 法人日榜','https://cmnews.com.tw/article/etfchief-943b6a08-feac-11f1-9832-abb4e583bed7'],
  tsm:['壹蘋新聞 10/15 台積電法說','https://news.nextapple.com/finance/20261015/501E14F8A8DD5AED073282EB42B2C331'],
  nvd:['聯合報 11/23 輝達執行長','https://udn.com/news/story/125066/9897461'],
@@ -786,17 +787,17 @@ const M=[
  ['日本政策利率','1.50%','12/18 今年第三次升息，1995 年來最高；美元兌日圓約 161。','下次會議：2027/1/21–22','日本利率變高，日圓可能變強，持有日本 ETF 要留意換回台幣的匯率。'],
  ['台灣外銷訂單','11 月 1,309.8 億美元','年增 79.4%，連續 22 個月成長、再創新高；電子產品年增 104.9%，接美國訂單 560 億美元。','12/22 公布','外國客戶還在搶買台灣的 AI 相關產品，這是台股最重要的支撐。'],
  ['費城半導體','週跌 4.43%','12/22 美國國會通過更嚴的對中晶片管制、標普把輝達信評從 AA 降到 AA−，費半單日跌 4.57%；週收 9,743 點，道瓊和標普反而週漲近 2%。','美東 12/24','資金從晶片股換到其他類股，台股科技股這週跟著上下震盪。'],
- ['台股加權指數','38,040 點','12/24 漲 769 點，前一天才因晶片管制重挫 1,396 點；12/24 外資買超 253 億元，投信賣超 27 億元。','12/24 收盤（12/25 休市）','跌深之後外資進場買，但這週上下震盪很大，別被單日漲跌牽著走。']];
+ ['台股加權指數','38,040 點','12/24 漲 769 點，前一天才因晶片管制重挫 1,396 點；12/24 外資布局 253 億元，投信調節 27 億元。','12/24 收盤（12/25 休市）','跌深之後外資進場買，但這週上下震盪很大，別被單日漲跌牽著走。']];
 // 影響：1 有利、2 不利、3 觀察
 const T=[
  {k:'core',n:'台股大盤與市值型',e:['0050','006208','006203','0057','00690','00935','00894','00981A'],
-  d:[['AI 出口動能','外銷訂單連 22 個月成長，11 月年增 79.4%、再創新高。',1],['台積電展望','第四季營收指引 523 至 543 億美元，約季增 14%。',1],['外資動向','12/24 外資買超 253 億元；12/23 大跌那天外資也買超 104 億元。',1],['台灣升息','重貼現率升到 2.125%，幅度小，但代表央行開始收緊。',3]],
+  d:[['AI 出口動能','外銷訂單連 22 個月成長，11 月年增 79.4%、再創新高。',1],['台積電展望','第四季營收指引 523 至 543 億美元，約季增 14%。',1],['外資動向','12/24 外資布局 253 億元；12/23 大跌那天外資也布局 104 億元。',1],['台灣升息','重貼現率升到 2.125%，幅度小，但代表央行開始收緊。',3]],
   w:'台積電 1 月中旬法說（日期待公告）；12 月外銷訂單（經濟部估逾千億美元，1 月下旬公布）',s:['tsmc']},
  {k:'tech',n:'台股科技與半導體',e:['0052','0053','00891','00913','00947','00927','00728'],
   d:[['美股晶片股','費半這週跌 4.43%，12/23 台股跟著重挫 1,396 點、台積電跌 80 元。',2],['記憶體週期','美光下一季營收指引只略高於預期，盤後一度跌逾 6%。',3],['美國出口管制','12/21 美國眾議院 331 比 0 通過更嚴的對中晶片管制法案。',2],['2 奈米成本','台積電第三季 2 奈米占晶圓營收 8%，初期量產拉低毛利。',3]],
   w:'台積電 1 月中旬法說；輝達 2 月下旬財報（日期都待公告）',s:['tsmc','mu']},
  {k:'div',n:'台股高股息',e:['0056','00878','00919','00918','00939','00701','00938'],
-  d:[['台灣升息','定存和債券的吸引力上升，高股息 ETF 的殖利率優勢變小。',2],['金融股','12/24 外資買超前三名是華南金、中信金、兆豐金，金融股比重高的 ETF 受惠。',1],['國內通膨','已連 7 個月高於 2%，央行擔心擴散到更多商品和服務。',3],['法人動向','12/23 三大法人賣超 0056 約 2.8 萬張、00878 約 1.6 萬張。',2]],
+  d:[['台灣升息','定存和債券的吸引力上升，高股息 ETF 的殖利率優勢變小。',2],['金融股','12/24 外資布局前三名是華南金、中信金、兆豐金，金融股比重高的 ETF 受惠。',1],['國內通膨','已連 7 個月高於 2%，央行擔心擴散到更多商品和服務。',3],['法人動向','12/23 三大法人調節 0056 約 2.8 萬張、00878 約 1.6 萬張。',2]],
   w:'各檔配息公告與除息日；央行下次理監事會（依慣例 2027 年 3 月）',s:[]},
  {k:'us',n:'美國與全球科技',e:['00830','00886','00876','00861','00911','00941','00988A','00875','00910','00965'],
   d:[['Fed 升息','利率 4.00–4.25%，2027 年可能再升，壓抑成長股評價。',2],['輝達','12/22 標普把輝達信評降到 AA−、展望負向，股價當天跌 4.6%。',2],['AI 需求','美光下一季營收指引 680 億美元，仍在成長。',1],['出口管制','H200 以上等級的晶片不賣中國，影響對中營收。',2]],
@@ -819,7 +820,7 @@ const T=[
 const TH=Object.fromEntries(T.flatMap(t=>t.e.map(c=>[c,t])));
 const SK={
  tsmc:{n:'台積電',c:'2330',why:'0050、006208、0052 等台股市值與科技型 ETF 的第一大成分股。',
-  f:['第三季營收 467 億美元、季增 16.2%，EPS 29.43 元。','第四季營收指引 523 至 543 億美元，毛利率 65% 至 67%。','12/23 跌 80 元收 2,065 元，12/24 漲 55 元收 2,120 元；12/24 三大法人買超 3,801 張。'],
+  f:['第三季營收 467 億美元、季增 16.2%，EPS 29.43 元。','第四季營收指引 523 至 543 億美元，毛利率 65% 至 67%。','12/23 跌 80 元收 2,065 元，12/24 漲 55 元收 2,120 元；12/24 三大法人布局 3,801 張。'],
   ceo:['公司維持今年資本支出 600 至 640 億美元，2026 至 2028 年會明顯高於前三年。','海外廠會拉低毛利，今年約 2 個百分點，之後幾年可能到 3 至 4 個百分點。','承諾持續提高股利。'],
   ev:['下一場法說會','預計 2027 年 1 月中旬，公布第四季財報，日期待公司公告'],r:['tsm','tw23','twx']},
  nvda:{n:'輝達',c:'NVDA',why:'費城半導體、美國科技類 ETF 的重要成分股，也是 AI 晶片的風向球。',
@@ -840,19 +841,19 @@ const sum=a=>a.reduce((x,y)=>x+y,0);
 function classify(t,c){
  if(t.some(v=>v==null||isNaN(v))||c==null||isNaN(c))return{s:3,why:'資料不足，先不判斷。'};
  const s3=sum(t),allB=t.every(v=>v>0),allS=t.every(v=>v<0),p=Math.abs(c).toFixed(2);
- if(allS&&c<=-1)return{s:0,why:`連三天賣超，今天又跌了 ${p}%。`};
- if(c>=3&&t[0]<0&&s3<0)return{s:0,why:`今天大漲 ${p}%，但法人今天和三天合計都在賣。`};
- if(allB&&c>0&&c<2)return{s:1,why:`連三天買超，今天小漲 ${p}%。`};
- if(t[0]>0&&s3>0&&c>=0)return{s:2,why:'今天和三天合計都是買超，股價沒有下跌'+(allB?`；漲幅 ${p}% 不在 0% 到 2% 之間，所以不算法人連買。`:'。')};
- if(allS)return{s:3,why:`連三天賣超，但今天${c<0?'跌 '+p+'%，還沒到跌 1% 的門檻':'沒有下跌'}。`};
- if(t[0]>0&&s3<=0)return{s:3,why:'今天買超，但三天合計仍是賣超。'};
- if(t[0]<=0&&s3>0)return{s:3,why:'三天合計是買超，但今天轉為賣超。'};
- if(t[0]>0&&c<0)return{s:3,why:'法人偏買，但股價今天下跌。'};
+ if(allS&&c<=-1)return{s:0,why:`連三天調節，今天又跌了 ${p}%。`};
+ if(c>=3&&t[0]<0&&s3<0)return{s:0,why:`今天大漲 ${p}%，但法人今天和三天合計都在調節。`};
+ if(allB&&c>0&&c<2)return{s:1,why:`連三天布局，今天小漲 ${p}%。`};
+ if(t[0]>0&&s3>0&&c>=0)return{s:2,why:'今天和三天合計都偏布局，股價沒有下跌'+(allB?`；漲幅 ${p}% 不在 0% 到 2% 之間，所以不算連續布局。`:'。')};
+ if(allS)return{s:3,why:`連三天調節，但今天${c<0?'跌 '+p+'%，還沒到跌 1% 的門檻':'沒有下跌'}。`};
+ if(t[0]>0&&s3<=0)return{s:3,why:'今天布局，但三天合計仍偏調節。'};
+ if(t[0]<=0&&s3>0)return{s:3,why:'三天合計偏布局，但今天轉為調節。'};
+ if(t[0]>0&&c<0)return{s:3,why:'法人偏向布局，但股價今天下跌。'};
  return{s:3,why:'沒有符合任何燈號條件。'};
 }
 const tot=code=>R[code].t.slice(0,3);
 
-// 即時查詢：示範資料裡沒有的代號，新增時上網查三大法人買賣超
+// 即時查詢：示範資料裡沒有的代號，新增時上網查三大法人買賣動向
 const LIVE_KEY='ark-live-v1',LIVE_TTL=12*3600e3;
 const okNum=(v,lim)=>typeof v==='number'&&isFinite(v)&&Math.abs(v)<=lim?Math.round(v):null;
 function liveRead(){try{return JSON.parse(localStorage.getItem(LIVE_KEY)||'{}')||{}}catch(e){return{}}}
@@ -863,7 +864,7 @@ function addLive(code,v){
  const chg=typeof v.chg==='number'&&isFinite(v.chg)&&Math.abs(v.chg)<=11?Math.round(v.chg*100)/100:null;
  const k=classify(t.length===3?t:[null,null,null],chg);
  const dates=(Array.isArray(v.dates)?v.dates:[]).slice(0,3).map(x=>String(x||'').slice(0,10));
- const HD=['法人偏賣','買超延續','法人偏買','方向未明'];
+ const HD=['法人在調節','布局延續中','法人在布局','先觀察'];
  const name=String(v.name||code).slice(0,24);
  const srcOk=(Array.isArray(v.sources)?v.sources:[]).some(x=>x&&/^https:\/\//.test(x.url));const focus=srcOk&&typeof v.focus==='string'?v.focus.trim().slice(0,90):'',trend=srcOk&&typeof v.trend==='string'?v.trend.trim().slice(0,100):'',ceo=srcOk&&typeof v.ceo==='string'?v.ceo.trim().slice(0,100):'';
  const d={code,name,s:k.s,head:HD[k.s],focus,trend,ceo,nosrc:!srcOk,asof:dates[0]?dates[0].replace(/^\d{4}[-/]0?/,'').replace(/[-/]0?/,'/'):'',at:v.at||'',why:k.why,earn:typeof v.earn==='string'?v.earn.slice(0,24):null,text:focus||k.why.replace(/。$/,'')+(dates[0]?`（${dates[0].replace(/^\d{4}[-/]0?/,'').replace(/[-/]0?/,'/')} 盤後，即時查詢）`:'（即時查詢）'),est:null,cmp:null,live:true};
@@ -887,9 +888,9 @@ function addUS(code,v){
 async function lookup(){throw{code:'unavailable'}}
 // 每日盤後資料（data.js，由 GitHub Actions 更新）
 const DY=window.DAILY||null,md=x=>x.slice(5).replace('-','/').replace(/^0/,'').replace('/0','/');
-const yi=v=>`${v>=0?'買超':'賣超'} ${Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0})} 億元`;
+const yi=v=>`${v>=0?'布局':'調節'} ${Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0})} 億元`;
 if(DY){
- const days=DY.days.map(md),HD=['法人偏賣','買超延續','法人偏買','方向未明'];
+ const days=DY.days.map(md),HD=['法人在調節','布局延續中','法人在布局','先觀察'];
  for(const [code,[name,chg,rows]] of Object.entries(DY.codes)){
   const t=rows.map(x=>x[3]),k=classify(t.slice(0,3),chg),d=BY[code]||(BY[code]={code,name,est:null,cmp:null});
   Object.assign(d,{s:k.s,head:HD[k.s],text:k.why,why:k.why,daily:true});
@@ -902,7 +903,7 @@ if(DY){
  row[3]=`${days[0]} 收盤`;row[4]='單日漲跌參考就好，搭配法人近三天的方向一起看。';
  $('stamp').textContent=`${days[0]} 盤後`;
  const lo=F[F.length-1];
- $('flowLead').textContent=`${days[0]} 三大法人買賣超（張），只列出你庫存裡買最多和賣最多的。這天全部 ETF 賣最多的是${BY[lo[0]].name}（${lo[0]}），約 ${(Math.abs(lo[1])/1e4).toFixed(1)} 萬張。`;
+ $('flowLead').textContent=`${days[0]} 三大法人買賣動向（張），只列出你庫存裡布局最多和調節最多的。這天全部 ETF 調節最多的是${BY[lo[0]].name}（${lo[0]}），約 ${(Math.abs(lo[1])/1e4).toFixed(1)} 萬張。`;
 }
 const ASOF=DY?`資料日 ${md(DY.days[0])} 收盤後`:'資料日 12/18 收盤後 · 示範資料';
 const SAMPLE=window.SAMPLE?.codes?.filter(c=>BY[c]).length?window.SAMPLE.codes.filter(c=>BY[c]):'0050 0052 0053 0056 0057 006203 006208 00678 00690 00701 00702 00728 00830 00861 00876 00878 00891 00894 00897 00898 00910 00911 00913 00918 00919 00920 00927 00935 00938 00939 00941 00947 00949 00956 00960 00972 00981A 00988A'.split(' ');
@@ -934,7 +935,7 @@ function asofText(d){
 function digest(L,cnt){
  const dg=$('dg');if(!L.length){dg.hidden=true;return}dg.hidden=false;
  const pr=L.filter(d=>d.s<3).sort((a,b)=>a.s-b.s).slice(0,3);
- const lamp=[cnt[0]?`<b class="dg-w">${cnt[0]} 檔法人偏賣</b>`:'沒有法人偏賣的標的',cnt[1]?`${cnt[1]} 檔法人連買`:'',cnt[2]?`${cnt[2]} 檔法人偏買`:''].filter(Boolean).join('、');
+ const lamp=[cnt[0]?`<b class="dg-w">${cnt[0]} 檔法人調節</b>`:'沒有法人調節的標的',cnt[1]?`${cnt[1]} 檔連續布局`:'',cnt[2]?`${cnt[2]} 檔偏向布局`:''].filter(Boolean).join('、');
  const ch=(window.CHG||[]).filter(c=>mine.includes(c));
  const ev=M.filter(x=>/下次/.test(x[3])).map(x=>[x[0].replace('政策利率','央行'),x[3].replace(/^下次[^：]*：/,'')]).sort((a,b)=>a[1].localeCompare(b[1],'en',{numeric:true})).slice(0,2).map(([a,b])=>`${esc(a)} ${esc(b)}`).join('、');
  const us=L.filter(d=>d.s===4).length;
@@ -948,12 +949,12 @@ function digest(L,cnt){
 function render(added=[]){
  const L=mine.map(c=>BY[c]),n=L.length,cnt=[0,1,2,3].map(i=>L.filter(d=>d.s===i).length);
  const buy=cnt[1]+cnt[2];
- $('ht').textContent=n?`${n} 檔裡，${buy?buy+' 檔法人偏買':'沒有法人偏買的'}，${cnt[0]?cnt[0]+' 檔法人偏賣':'沒有法人偏賣的'}`:'輸入你的庫存，看看有哪些該注意的';
+ $('ht').textContent=n?`${n} 檔裡，${buy?buy+' 檔法人在布局':'法人還沒有明顯布局'}，${cnt[0]?cnt[0]+' 檔在調節':'也沒有明顯調節'}`:'輸入你的庫存，看看有哪些該注意的';
  $('ht').innerHTML=esc($('ht').textContent).replace(/(\d+)( 檔)/g,'<em>$1</em>$2');
- $('hs').textContent=n?`三大法人買賣超整理成燈號。${cnt[3]} 檔沒有明顯訊號，可以晚點再看。`:'輸入台股或 ETF 代號就好。我會幫你挑出今天要注意的那幾檔。';
+ $('hs').textContent=n?`三大法人的動向整理成燈號。${cnt[3]} 檔沒有明顯訊號，可以晚點再看。`:'輸入台股或 ETF 代號就好。我會幫你挑出今天要注意的那幾檔。';
  $('cta').hidden=!!n;$('storyGo').hidden=!n;storyBtn();$('list-sec').classList.toggle('none',!n);$('meter').hidden=!n;$('legend').hidden=!n;
  $('mine').textContent=`我的庫存 · ${n} 檔`;
- const SH=['偏賣','連買','偏買','觀望','美股'],LIM=6,hide=!holdOpen&&n>LIM?n-LIM:0;
+ const SH=['調節','連續布局','布局','觀察','美股'],LIM=6,hide=!holdOpen&&n>LIM?n-LIM:0;
  $('hmore').hidden=n<=LIM;$('hmore').textContent=hide?`顯示前面 ${hide} 檔 ▴`:`收合清單 ▾`;
  $('hold').innerHTML=n?mine.map((c,i)=>{if(i<hide)return '';const d=BY[c];return `<li${added.includes(c)?' class="new"':''}><span class="hn num">${i+1}</span><button type="button" class="hb" data-c="${esc(c)}"><span class="hm">${esc(d.name)}</span><span class="hc num">${esc(c)}</span><span class="hf">${esc(d.focus||d.head)}</span></button><span class="hl hl${d.s}" title="${esc(S[d.s].n)}">${SH[d.s]}</span><button type="button" class="rm" data-rm="${esc(c)}" aria-label="從庫存移除 ${esc(c)}">×</button></li>`}).join(''):'<li class="hold-empty">還沒有庫存。輸入代號按「新增」，或按「帶入範例」。</li>';
  $('rf').hidden=!mine.some(c=>BY[c]?.live);
@@ -978,21 +979,21 @@ function render(added=[]){
   <span class="p"><b>${esc(d.head)}</b>，${esc(d.text)}</span>
   <span class="cs num">${esc(asofText(d))}</span>
   <span class="cf"><span class="div num">${d.est!=null?'預估殖利率 '+d.est.toFixed(2)+'%'+(d.cmp?' · '+yieldTag(d):''):'沒有預估殖利率'}</span><span class="more">看理由 →</span></span></button>`).join('')
-  :`<div class="empty">${!n?'還沒有持股。<br><button type="button" class="pill sm" data-goinp>去加入持股</button>':filter==='s0'?'今天沒有法人偏賣的標的。':filter==='focus'?'今天這幾檔都沒有明顯訊號，可以點「全部」看每一檔。':'這個分類目前沒有標的。'}</div>`;
+  :`<div class="empty">${!n?'還沒有持股。<br><button type="button" class="pill sm" data-goinp>去加入持股</button>':filter==='s0'?'今天沒有法人調節的標的。':filter==='focus'?'今天這幾檔都沒有明顯訊號，可以點「全部」看每一檔。':'這個分類目前沒有標的。'}</div>`;
  const E=['','有利','不利','觀察'];
  $('themes').innerHTML=T.map(t=>({t,mine:t.e.filter(c=>mine.includes(c))})).filter(x=>x.mine.length).map(({t,mine:ms})=>`<div class="th"><h3>${t.n}<span class="code num">${ms.length} 檔</span></h3>
   ${t.d.map(([a,b,c])=>`<div class="dr"><span class="e e${c}">${E[c]}</span><span><b>${a}</b>${b}</span></div>`).join('')}
   <div class="watch"><b>接下來看</b>　${t.w}</div>
   <div class="ec">${ms.map(c=>`<button data-c="${esc(c)}">${esc(c)} ${esc(BY[c].name)}</button>`).join('')}</div></div>`).join('')||'<div class="empty">你的庫存裡沒有已分類的 ETF。</div>';
  const fa=F.filter(([c])=>mine.includes(c)),fx=[...fa.filter(x=>x[1]>0).slice(0,4),...fa.filter(x=>x[1]<0).slice(-4).reverse()],mx=Math.max(1,...fx.map(x=>Math.abs(x[1])));
- $('fl').innerHTML=fx.length?fx.map(([c,v])=>bar(`${esc(BY[c]?.name||FN[c]||c)}<small class="num">${esc(c)}</small>`,v,mx)).join(''):'<div class="empty">你的庫存裡今天沒有法人買賣超。</div>';
+ $('fl').innerHTML=fx.length?fx.map(([c,v])=>bar(`${esc(BY[c]?.name||FN[c]||c)}<small class="num">${esc(c)}</small>`,v,mx)).join(''):'<div class="empty">你的庫存裡今天沒有法人進出。</div>';
 }
 function bar(label,v,mx){const w=Math.abs(v)/mx*50;return `<div class="dv"><span class="nm">${label}</span><span class="tr"><span class="b" style="--o:${v>=0?'left':'right'};${v>=0?'left:50%':'right:50%'};width:${w}%;background:${v>=0?'var(--buy)':'var(--sell)'}"></span></span><span class="v num ${v>=0?'up':'dn'}">${fmt(v)}</span></div>`}
 
 function openSheet(code){
  const d=BY[code];if(!d)return;
  $('st').textContent=`${d.name} ${d.code}`;
- let h=`<p class="asofbox"><b>${esc(asofText(d))}</b><br>${d.s===4?'美股資料以美東時間收盤為準。':'三大法人買賣超在每天收盤後公布，盤中看到的是前一個交易日的資料。'}${d.live||d.daily?'':'這是示範用的存檔資料，不是今天的數字。'}</p>${d.nosrc?'<p class="ok">這檔沒找到可以核對的來源頁，所以先不顯示焦點、趨勢和展望。</p>':''}<div><span class="tag ${S[d.s].c}">${S[d.s].n}</span><p style="margin:10px 0 0"><b>${esc(d.head)}</b>${d.focus?(d.why?'，'+esc(d.why):''):'，'+esc(d.text)}</p></div>
+ let h=`<p class="asofbox"><b>${esc(asofText(d))}</b><br>${d.s===4?'美股資料以美東時間收盤為準。':'三大法人買賣動向在每天收盤後公布，盤中看到的是前一個交易日的資料。'}${d.live||d.daily?'':'這是示範用的存檔資料，不是今天的數字。'}</p>${d.nosrc?'<p class="ok">這檔沒找到可以核對的來源頁，所以先不顯示焦點、趨勢和展望。</p>':''}<div><span class="tag ${S[d.s].c}">${S[d.s].n}</span><p style="margin:10px 0 0"><b>${esc(d.head)}</b>${d.focus?(d.why?'，'+esc(d.why):''):'，'+esc(d.text)}</p></div>
 ${d.focus?`<div class="focusbox"><h4>近期焦點</h4><p style="margin:0">${esc(d.focus)}</p>${d.trend?`<h4 style="margin-top:12px">未來趨勢</h4><p style="margin:0">${esc(d.trend)}</p>`:''}${d.ceo?`<h4 style="margin-top:12px">經營層展望</h4><p style="margin:0">${esc(d.ceo)}</p>`:''}${!d.trend&&!d.ceo&&d.live?`<p class="cap" style="margin-top:6px">這檔是之前查的，按庫存下方「更新即時資料」可補上未來趨勢和經營層展望。</p>`:''}${d.earn&&d.earn!=='null'?`<p class="cap" style="margin-top:10px">下一次財報或法說會：${esc(d.earn)}</p>`:''}</div>`:''}
  <div><h4>為什麼是「${S[d.s].n}」</h4><p style="margin:0">${S[d.s].rule}</p></div>`;
  const r=R[code];
@@ -1003,10 +1004,10 @@ ${d.focus?`<div class="focusbox"><h4>近期焦點</h4><p style="margin:0">${esc(
   h+=`<div class="kv num"><span>今天漲跌 <b class="${r.chg>=0?'up':'dn'}">${pct(r.chg)}</b></span><span>近三天合計 <b class="${sum(t)>=0?'up':'dn'}">${fmt(sum(t))}</b> 張</span></div>
   <div><h4>依規則重算</h4><p style="margin:0">${k.why}結果是「${S[k.s].n}」<span class="ok">${k.s===d.s?'，和上面的燈號一致。':'，和上面的燈號不同，請回報。'}</span></p></div>
   <div><h4>近 ${days.length} 個交易日，三大法人合計（張）</h4>${days.map((v,i)=>bar((r.days||DAYS)[i],v,mx)).join('')}</div>
-  <div><h4>${(r.days||DAYS)[0]} 誰在買賣（張）</h4>${['外資','投信','自營商'].map((n,i)=>bar(n,td[i],m2)).join('')}
+  <div><h4>${(r.days||DAYS)[0]} 誰在布局、誰在調節（張）</h4>${['外資','投信','自營商'].map((n,i)=>bar(n,td[i],m2)).join('')}
   <p class="cap">張數由股數換算後四捨五入，合計可能差 1 張。</p></div>`;
    if(r.live)h+=`<div><h4>資料來源</h4><p style="margin:0" class="ok">這檔是新增時上網即時查到的，查詢時間 ${esc(r.live.at)}。數字以下面的原始頁面為準，若有出入請以交易所公布為主。</p>${r.live.src.length?`<p class="refs">${r.live.src.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a>${x.date&&x.date!=='null'?`（${esc(String(x.date).slice(0,10))}）`:''}`).join('<br>')}</p>`:''}</div>`;
- }else if(!d.us)h+=`<p class="ok">這檔沒有完整的買賣超或漲跌資料，先不判斷。</p>`;
+ }else if(!d.us)h+=`<p class="ok">這檔沒有完整的買賣動向或漲跌資料，先不判斷。</p>`;
  const th=TH[code];
  if(th)h+=`<div><h4>總經怎麼看：${th.n}</h4>${th.d.map(([a,b,c])=>`<div class="dr"><span class="e e${c}">${['','有利','不利','觀察'][c]}</span><span><b>${a}</b>${b}</span></div>`).join('')}<div class="watch"><b>接下來看</b>　${th.w}</div>${th.s.length?`<div class="ec">${th.s.map(k=>`<button data-sk="${k}">個股焦點：${SK[k].n}</button>`).join('')}</div>`:''}</div>`;
  h+=`<div><h4>配息參考</h4><p style="margin:0" class="num">${d.est!=null?`預估明年殖利率 ${d.est.toFixed(2)}%`+(d.cmp?.[0]==='h'?`，高於近五年平均 ${d.cmp[1].toFixed(2)}%，標為「配息高於往年」。`:d.cmp?.[0]==='g'?`，不到 2% 但高於今年至今的 ${d.cmp[1].toFixed(2)}%，標為「低息・配息看增」。`:'。'):'這檔沒有預估殖利率。'}</p><p class="cap">預估值不保證實際配息。</p></div>`;
@@ -1123,7 +1124,7 @@ function flowMap(){
 function fmTheme(k){
  const t=T.find(x=>x.k===k),hs=t.e.filter(c=>mine.includes(c)&&BY[c]),EN=['','有利','不利','觀察'];
  const ms=MS.map((n,i)=>{const rows=t.d.filter(([a])=>MK[i].some(w=>a.includes(w)));return rows.length?{n,eff:rows[0][2]}:null}).filter(Boolean);
- const SH=['偏賣','連買','偏買','觀望','美股'];
+ const SH=['調節','連續布局','布局','觀察','美股'];
  const box=$('fmPick');box.hidden=false;
  box.innerHTML=`<div class="fp-h"><b>${esc(t.n)} · ${hs.length} 檔</b><button type="button" class="pk-x" data-fp-x>收起</button></div>
  ${ms.length?`<p class="fp-m">${ms.map(x=>`<span class="e e${x.eff}">${EN[x.eff]}</span>${esc(x.n)}`).join('　')}</p>`:''}
@@ -1185,7 +1186,7 @@ function setupReveal(){
  els.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=`${(i%4)*60}ms`;io.observe(el)});
 }
 
-const GL={"FOMC": "美國央行決定利率的會議，一年開 8 次。", "Fed": "美國的中央銀行，負責決定美國的利率。", "核心 CPI": "扣掉價格常大起大落的食物和能源後，算出來的物價漲幅，比較看得出物價真正的方向。", "CPI": "消費者物價指數。看一般人買東西變貴多少，年增 3.7% 就是比去年貴 3.7%。", "重貼現率": "台灣央行借錢給銀行的利率。它一變，存款和貸款的利率通常會跟著變。", "升息": "央行把利率調高。借錢變貴、存錢變划算，股票通常比較有壓力。", "一碼": "利率的單位，一碼是 0.25 個百分點。", "半碼": "利率的單位，半碼是 0.125 個百分點。", "GDP": "一個國家一年做出來的東西和服務加起來的總值，用來看經濟長大多少。", "外銷訂單": "外國客戶向台灣公司下的訂單，可以提早看出未來出口好不好。", "費城半導體": "美國晶片公司的股價指數，常被拿來看全球半導體股的冷熱。", "費半": "費城半導體指數的簡稱，看美國晶片股整體的漲跌。", "加權指數": "台股大盤的分數，用來看台灣股市整體是漲還是跌。", "三大法人": "外資、投信、自營商這三種大型投資機構的合稱。", "外資": "外國的投資機構，例如國外的基金和銀行，資金很大，常影響台股方向。", "投信": "台灣的基金公司，ETF 就是由投信發行和管理。", "自營商": "證券公司用自己的錢在買賣股票，常常是短線進出。", "買超": "買進的張數比賣出多。", "賣超": "賣出的張數比買進多。", "EPS": "每股盈餘。公司賺的錢平均分到每一股是多少。", "毛利率": "每賣 100 元，扣掉做產品的成本後還剩多少。越高代表越會賺。", "資本支出": "公司花在蓋工廠、買機器的大錢，通常代表對未來的需求有信心。", "指引": "公司自己預估下一段時間的營收或獲利，是市場最看重的數字之一。", "法說會": "公司向投資人說明成績和未來計畫的會議。", "殖利率": "一年拿到的配息除以價格。例如 100 元的 ETF 一年配 5 元，殖利率就是 5%。", "除息": "發放配息前的那一天，股價會先扣掉要發出去的錢。", "成分股": "ETF 裡面裝的股票。", "評價": "市場願意用幾倍的價錢買公司一年的獲利，利率高的時候通常會被壓低。", "出口管制": "政府限制某些產品賣到特定國家，例如先進晶片不准賣到中國。", "季增": "跟上一季比，增加了多少。", "年增": "跟去年同一段時間比，增加了多少。", "營收": "公司賣東西收進來的錢，還沒扣掉成本。", "恐慌指數": "用選擇權價格算出來的市場緊張程度，數字越高，代表大家越害怕。", "2 奈米": "台積電目前最先進的晶片製程。數字越小，晶片通常越省電、越快。", "記憶體": "電腦和手機用來存資料的晶片，價格起伏大，常被當成景氣的溫度計。", "那斯達克": "以美國科技公司為主的股價指數。", "匯差": "換錢時因為匯率變動，多賺或少賺的差額。", "高股息": "挑選配息比較多的公司組成的 ETF，重點是穩定領錢。", "市值型": "照公司大小挑股票的 ETF，公司越大放越多，例如 0050。"};
+const GL={"FOMC": "美國央行決定利率的會議，一年開 8 次。", "Fed": "美國的中央銀行，負責決定美國的利率。", "核心 CPI": "扣掉價格常大起大落的食物和能源後，算出來的物價漲幅，比較看得出物價真正的方向。", "CPI": "消費者物價指數。看一般人買東西變貴多少，年增 3.7% 就是比去年貴 3.7%。", "重貼現率": "台灣央行借錢給銀行的利率。它一變，存款和貸款的利率通常會跟著變。", "升息": "央行把利率調高。借錢變貴、存錢變划算，股票通常比較有壓力。", "一碼": "利率的單位，一碼是 0.25 個百分點。", "半碼": "利率的單位，半碼是 0.125 個百分點。", "GDP": "一個國家一年做出來的東西和服務加起來的總值，用來看經濟長大多少。", "外銷訂單": "外國客戶向台灣公司下的訂單，可以提早看出未來出口好不好。", "費城半導體": "美國晶片公司的股價指數，常被拿來看全球半導體股的冷熱。", "費半": "費城半導體指數的簡稱，看美國晶片股整體的漲跌。", "加權指數": "台股大盤的分數，用來看台灣股市整體是漲還是跌。", "三大法人": "外資、投信、自營商這三種大型投資機構的合稱。", "外資": "外國的投資機構，例如國外的基金和銀行，資金很大，常影響台股方向。", "投信": "台灣的基金公司，ETF 就是由投信發行和管理。", "自營商": "證券公司用自己的錢在買賣股票，常常是短線進出。", "布局": "買進的張數比賣出多。", "調節": "賣出的張數比買進多。", "EPS": "每股盈餘。公司賺的錢平均分到每一股是多少。", "毛利率": "每賣 100 元，扣掉做產品的成本後還剩多少。越高代表越會賺。", "資本支出": "公司花在蓋工廠、買機器的大錢，通常代表對未來的需求有信心。", "指引": "公司自己預估下一段時間的營收或獲利，是市場最看重的數字之一。", "法說會": "公司向投資人說明成績和未來計畫的會議。", "殖利率": "一年拿到的配息除以價格。例如 100 元的 ETF 一年配 5 元，殖利率就是 5%。", "除息": "發放配息前的那一天，股價會先扣掉要發出去的錢。", "成分股": "ETF 裡面裝的股票。", "評價": "市場願意用幾倍的價錢買公司一年的獲利，利率高的時候通常會被壓低。", "出口管制": "政府限制某些產品賣到特定國家，例如先進晶片不准賣到中國。", "季增": "跟上一季比，增加了多少。", "年增": "跟去年同一段時間比，增加了多少。", "營收": "公司賣東西收進來的錢，還沒扣掉成本。", "恐慌指數": "用選擇權價格算出來的市場緊張程度，數字越高，代表大家越害怕。", "2 奈米": "台積電目前最先進的晶片製程。數字越小，晶片通常越省電、越快。", "記憶體": "電腦和手機用來存資料的晶片，價格起伏大，常被當成景氣的溫度計。", "那斯達克": "以美國科技公司為主的股價指數。", "匯差": "換錢時因為匯率變動，多賺或少賺的差額。", "高股息": "挑選配息比較多的公司組成的 ETF，重點是穩定領錢。", "市值型": "照公司大小挑股票的 ETF，公司越大放越多，例如 0050。"};
 const GK=Object.keys(GL).sort((a,b)=>b.length-a.length);
 const GRE=new RegExp(GK.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 function gloss(root){
@@ -1259,9 +1260,9 @@ function mktRender(){
  const tw=g('加權'),sox=g('費城'),fed=g('美國政策'),boj=g('日本');
  const top=F[0],tn=BY[top[0]]?.name||FN[top[0]]||top[0];
  const items=[
-  ['台股',DY?`${tw[1]}${DY.money?.foreign!=null?'，外資'+yi(DY.money.foreign):''}`:`${tw[1]}，外資買超 253 億元`,DY?tw[2]:tw[4]],
+  ['台股',DY?`${tw[1]}${DY.money?.foreign!=null?'，外資'+yi(DY.money.foreign):''}`:`${tw[1]}，外資布局 253 億元`,DY?tw[2]:tw[4]],
   ['美股 12/24',`費半${sox[1]}，輝達 12/22 被降評跌 4.6%`,sox[4]],
-  ['法人最愛',`${tn} 買超 ${top[1].toLocaleString('en-US')} 張`,`三大法人 ${DY?md(DY.days[0]):'12/23'} 買最多的 ETF。`],
+  ['法人最愛',`${tn} 布局 ${top[1].toLocaleString('en-US')} 張`,`三大法人 ${DY?md(DY.days[0]):'12/23'} 布局最多的 ETF。`],
   ['接下來',`12/31 Fed 會議紀錄、日本央行 1/21–22、FOMC 1/26–27`,fed[4]]];
  $('mkt').innerHTML=`<div class="mkt-h"><span>今日重點</span><small class="num">${DY?md(DY.days[0]):"12/24"} 盤後</small></div><ul class="mkt-l">${items.map(([a,b,c])=>`<li><i>${a}</i><div><b>${esc(b)}</b><span>${esc(c||'')}</span></div></li>`).join('')}</ul>`;
 }
@@ -1287,8 +1288,8 @@ function storySlides(){
  const ch=(window.CHG||[]).filter(c=>mine.includes(c));
  const j=jGet(),lastJ=j.filter(x=>x.d!==dkey()).slice(-1)[0],todayJ=j.find(x=>x.d===dkey());
  const out=[];
- out.push(`<span class="k">1 · 大盤</span><h2>台股 <em>${esc(tw[1])}</em></h2><div class="row"><i>外資</i><div><b>${DY?(DY.money?.foreign!=null?yi(DY.money.foreign):'資料待補'):'買超 253 億元'}</b>${esc(tw[4]||'')}</div></div><div class="row"><i>美股 12/24</i><div><b>費半${esc(sox[1])}</b>${esc(sox[4]||'')}</div></div>`);
- out.push(`<span class="k">2 · 你的燈號</span><h2>${L.length} 檔裡，<em>${warn.length?warn.length+' 檔法人偏賣':'沒有法人偏賣的標的'}</em></h2><p>${cnt[1]} 檔法人連買、${cnt[2]} 檔法人偏買、${cnt[3]} 檔沒有明顯訊號。</p>${warn.length?`<p>要留意：${warn.slice(0,4).map(d=>`<span class="chipx">${esc(d.name)}</span>`).join('')}</p>`:''}${ch.length?`<div class="row"><i>有變化</i><div><b>跟上次比，${ch.length} 檔燈號變了</b>${ch.slice(0,3).map(c=>esc(BY[c].name)).join('、')}</div></div>`:`${buy.length?`<p>法人在買：${buy.slice(0,4).map(d=>`<span class="chipx">${esc(d.name)}</span>`).join('')}</p>`:''}`}`);
+ out.push(`<span class="k">1 · 大盤</span><h2>台股 <em>${esc(tw[1])}</em></h2><div class="row"><i>外資</i><div><b>${DY?(DY.money?.foreign!=null?yi(DY.money.foreign):'資料待補'):'布局 253 億元'}</b>${esc(tw[4]||'')}</div></div><div class="row"><i>美股 12/24</i><div><b>費半${esc(sox[1])}</b>${esc(sox[4]||'')}</div></div>`);
+ out.push(`<span class="k">2 · 你的燈號</span><h2>${L.length} 檔裡，<em>${warn.length?warn.length+' 檔法人在調節':'今天沒有法人調節的標的'}</em></h2><p>${cnt[1]} 檔連續布局、${cnt[2]} 檔偏向布局、${cnt[3]} 檔沒有明顯訊號。</p>${warn.length?`<p>要留意：${warn.slice(0,4).map(d=>`<span class="chipx">${esc(d.name)}</span>`).join('')}</p>`:''}${ch.length?`<div class="row"><i>有變化</i><div><b>跟上次比，${ch.length} 檔燈號變了</b>${ch.slice(0,3).map(c=>esc(BY[c].name)).join('、')}</div></div>`:`${buy.length?`<p>法人在布局：${buy.slice(0,4).map(d=>`<span class="chipx">${esc(d.name)}</span>`).join('')}</p>`:''}`}`);
  if(pick)out.push(`<span class="k">3 · 今天抽到的一檔</span><h2>${esc(pick.name)} <em class="num">${esc(pick.code)}</em></h2><p><b>${esc(pick.head)}</b>，${esc(pick.focus||pick.text)}</p><p style="font-size:13px;opacity:.75">${esc(asofText(pick))}</p><button type="button" class="lnkx" data-st-open="${esc(pick.code)}">看完整理由 →</button>`);
  out.push(`<span class="k">4 · 今日一詞</span><h2><em>${esc(wod)}</em></h2><p>${esc(GL[wod])}</p>`);
  out.push(`<span class="k">5 · 寫一句今天的觀察</span><h2>今天你注意到什麼？</h2><textarea id="stNote" maxlength="200" placeholder="例如：外資連三天買半導體，我先不追，等月營收">${esc(todayJ?todayJ.t:'')}</textarea>${lastJ?`<p style="margin-top:12px;font-size:13.5px;opacity:.8">你在 ${esc(lastJ.d.slice(5).replace('-','/'))} 寫過：「${esc(lastJ.t)}」</p>`:'<p style="margin-top:12px;font-size:13.5px;opacity:.75">寫下來的觀察會留著，下次複盤可以回頭對照。</p>'}`);
@@ -1320,38 +1321,38 @@ function insight(names){
  if(DY&&DY.money?.foreign!=null){
   const f=DY.money.foreign,up=DY.index.diff>=0,big=Math.abs(f)>=100,same=(f>=0)===up;
   out.push(['大盤',big
-   ?(same?`指數${up?'上漲':'回檔'}，外資同樣是${f>=0?'買超':'賣超'}，兩者方向大致一致，後續可以再看是否延續。`
-         :`指數${up?'上漲':'回檔'}，外資卻是${f>=0?'買超':'賣超'}，兩者方向不太一樣，通常多看幾天會比較清楚。`)
-   :`外資${f>=0?'買超':'賣超'}的金額不算大，方向性可能還不明確，單日數字參考就好。`]);
+   ?(same?`指數${up?'上漲':'回檔'}，外資也在${f>=0?'布局':'調節'}，步調大致一致，可以再看幾天有沒有延續。`
+         :`指數${up?'上漲':'回檔'}，外資卻在${f>=0?'布局':'調節'}，步調不太一樣，多看幾天通常會更清楚。`)
+   :`外資${f>=0?'布局':'調節'}的金額不算大，方向可能還在醞釀，單日數字參考就好。`]);
  }
  if(has.length>2){
   const a=has.filter(d=>R[d.code].t[0]>0).length,b=has.filter(d=>R[d.code].t[0]<0).length;
-  out.push(['庫存',`今天法人買超 ${a} 檔、賣超 ${b} 檔，${a>=b*3&&a?'目前買超的檔數較多':b>=a*3&&b?'目前賣超的檔數較多':a>=b*1.5?'買超的檔數稍多':b>=a*1.5?'賣超的檔數稍多':'兩邊檔數相近'}${(warn.length+buy.length)/L.length<=.3?'；多數標的還沒有連續的方向，可能處於觀望或輪動的階段':''}。`]);
+  out.push(['庫存',`今天有 ${a} 檔法人在布局、${b} 檔在調節，${a>=b*1.5?'布局的檔數多一些':b>=a*1.5?'調節的檔數多一些':'兩邊差不多'}${(warn.length+buy.length)/L.length<=.3?'；多數標的方向還不明顯，可能正在休息或輪動，多一點耐心就好':''}。`]);
  }
  if(warn.length){const q=warn.filter(d=>R[d.code]),sm=q.length&&q.every(d=>s3(d)<SMALL);
-  out.push(['賣超',`${names?nm(warn)+(warn.length>2?`等 ${warn.length} 檔`:'')+'':'近期偏賣超的標的'}${names?'，':'，'}${sm?'近三天有小幅賣超，張數不多，參考性可能有限':'近三天賣超的張數相對多一些，可能和部位調整或避險有關，不一定反映對後市的看法'}，可以再多觀察幾天。`])}
+  out.push(['調節',`${names?nm(warn)+(warn.length>2?`等 ${warn.length} 檔`:' '):'有些標的'}近三天${sm?'有小幅調節，張數不多，參考性可能有限':'調節的張數多一些'}。調節有時只是整理部位，不一定是看法改變，可以再多看幾天。`])}
  if(buy.length){const q=buy.filter(d=>R[d.code]),sm=q.length&&q.every(d=>s3(d)<SMALL),few=q.filter(d=>s3(d)<SMALL).length,th=[...new Set(buy.map(d=>TH[d.code]?.n).filter(Boolean))].slice(0,3);
-  out.push(['買超',`${names&&th.length?`近期買超的標的，類型包含${th.join('、')}`:'近期有幾檔呈現買超'}${sm?'；張數都不大，參考性可能有限':few?`；其中 ${few} 檔張數不多，參考性可能有限`:''}。後續可以再看買超是否延續。`])}
- if(L.some(d=>d.code.startsWith('00')))out.push(['補充','ETF 的法人買賣超，常包含自營商造市和避險的部位，不一定代表對後市的看法，可以搭配自己的持有目的和原本的計畫一起參考。']);
+  out.push(['布局',`${names&&th.length?`法人近期布局的類型，包含${th.join('、')}`:'法人近期有在布局幾檔'}${sm?'；張數都不大，參考性可能有限':few?`；其中 ${few} 檔張數不多，參考性可能有限`:''}。接下來看看有沒有延續就好。`])}
+ if(L.some(d=>d.code.startsWith('00')))out.push(['補充','法人買賣 ETF，有時是為了造市或避險，不一定代表看法。看完之後，可以回到自己的持有目的和原本的計畫。']);
  return out;
 }
-// 依當天資料寫成一篇文章；每一句都來自燈號和買賣超，不寫預測
+// 依當天資料寫成一篇文章；每一句都來自燈號和買賣動向，不寫預測
 function articleText(names,note){
  const L=mine.map(c=>BY[c]).filter(Boolean),by=k=>L.filter(d=>d.s===k),tw=M.find(x=>x[0].includes('加權'));
  const day=DY?md(DY.days[0]):'12/18',warn=by(0),buy=[...by(1),...by(2)],lit=warn.length+buy.length,j=note?jGet().find(x=>x.d===dkey()):null;
- const n=x=>Math.abs(x).toLocaleString('en-US'),bs=x=>x===0?'沒有買賣超':`${x>0?'買超':'賣超'} ${n(x)} 張`;
+ const n=x=>Math.abs(x).toLocaleString('en-US'),bs=x=>x===0?'沒有進出':`${x>0?'布局':'調節'} ${n(x)} 張`;
  const one=d=>{const r=R[d.code];if(!r)return `・${d.name}（${d.code}）`;const t=sum(r.t.slice(0,3)),c=r.chg;return `・${d.name}（${d.code}）：近三天法人合計${bs(t)}，今天${c===0?'平盤':`${c>0?'漲':'跌'} ${Math.abs(c).toFixed(2)}%`}`};
  const list=a=>a.slice(0,5).map(one).concat(a.length>5?[`・另外還有 ${a.length-5} 檔`]:[]);
  const P=[`${day} 庫存複盤｜${lit===L.length?`${lit} 檔都亮燈`:lit?`${L.length} 檔裡，先看這 ${lit} 檔`:`${L.length} 檔都沒有明顯訊號`}`,''];
  if(DY){const f=DY.money?.foreign,g=DY.money?.trust;P.push(`今天台股收在 ${tw[1]}，${DY.index.diff>=0?'漲':'跌'} ${n(Math.round(DY.index.diff))} 點。${f!=null?`外資${yi(f)}${g!=null?`，投信${yi(g)}`:''}。`:''}`,'')}
  P.push(`我的 ${L.length} 檔庫存，${lit===L.length?'今天全部亮燈。':lit?`有 ${lit} 檔亮燈，其他 ${L.length-lit} 檔沒有明顯訊號，可以晚點再看。`:'法人的方向都不明顯，可以先觀察。'}`,'');
- if(warn.length)P.push(`【法人偏賣：${warn.length} 檔】`,...(names?list(warn):[]),...(names?[]:['法人近期偏賣，可以先看這幾檔。']),'');
- if(buy.length)P.push(`【法人連買與偏買：${buy.length} 檔】`,...(names?list(buy):['法人近期偏買，可以看買超是否延續。']),'');
+ if(warn.length)P.push(`【法人在調節：${warn.length} 檔】`,...(names?list(warn):[]),...(names?[]:['這幾檔可以先看，了解一下法人的步調。']),'');
+ if(buy.length)P.push(`【法人在布局：${buy.length} 檔】`,...(names?list(buy):['這幾檔可以看看布局有沒有延續。']),'');
  if(names){const m=L.filter(d=>R[d.code]).map(d=>[d,R[d.code].t[0]]).sort((a,b)=>b[1]-a[1]),hi=m[0],lo=m[m.length-1];
-  if(m.length>1&&(hi[1]>0||lo[1]<0))P.push('【今天法人動作最大】',...(hi[1]>0?[`・買最多：${hi[0].name}，${n(hi[1])} 張`]:[]),...(lo[1]<0?[`・賣最多：${lo[0].name}，${n(lo[1])} 張`]:[]),'')}
+  if(m.length>1&&(hi[1]>0||lo[1]<0))P.push('【今天法人動作較多】',...(hi[1]>0?[`・布局最多：${hi[0].name}，${n(hi[1])} 張`]:[]),...(lo[1]<0?[`・調節最多：${lo[0].name}，${n(lo[1])} 張`]:[]),'')}
  if(j)P.push('【我的觀察】',j.t,'');
  const ins=insight(names);if(ins.length)P.push('【可以怎麼解讀】',...ins.map(([k,t])=>`・${k}：${t}`),'');
- P.push('【下次複盤可以留意】',...(warn.length?['・近期賣超的標的，賣超有沒有放緩']:[]),...(buy.length?['・近期買超的標的，買超是否延續']:[]),...(lit?[]:['・有沒有新的燈號亮起來']),'','以上是依公開資料整理的觀察，可能隨後續資料改變，不是買賣建議。');
+ P.push('【下次複盤，可以看看】',...(warn.length?['・在調節的標的，步調有沒有放慢']:[]),...(buy.length?['・在布局的標的，有沒有延續']:[]),...(lit?[]:['・有沒有新的燈號亮起來']),'','複盤看完，今天的功課就完成了，把時間留給生活。','','以上是依公開資料整理的觀察，可能隨後續資料改變，不是買賣建議。');
  return P.join('\n');
 }
 const PROMO='想做更深度的複盤，可以找奶雞哥當你的擺渡人，編號 J00003。';
@@ -1367,7 +1368,7 @@ async function sharePic(names,note){
  const SF='"Noto Serif TC","Noto Serif CJK TC",serif',NF='"Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif';
  const COL=['#f0b45a','#ff6b5e','#f3aaa2','#8fa8a1'];
  const rows=names?[0,1,2].map(k=>({k,a:by(k)})).filter(r=>r.a.length):[];
- const all='庫存複盤我的檔今天盤後觀察台股外資投信買超賣億元漲跌點燈號依公開資料的只整理法人不是建議連偏沒有明顯訊壓警等0123456789,/可以怎麼解讀'+insight(names).flat().join('')+L.map(d=>d.name+d.code).join('')+(j?j.t:'');
+ const all='庫存複盤我的檔今天盤後觀察台股外資投信布局賣億元漲跌點燈號依公開資料的只整理法人不是建議連偏沒有明顯訊壓警等0123456789,/可以怎麼解讀'+insight(names).flat().join('')+L.map(d=>d.name+d.code).join('')+(j?j.t:'');
  if(document.fonts?.load)await Promise.race([Promise.all([`700 40px "Noto Serif TC"`,`700 34px "Noto Sans TC"`,`400 30px "Noto Sans TC"`].map(f=>document.fonts.load(f,all))),new Promise(r=>setTimeout(r,4000))]);
  const c=document.createElement('canvas'),g=c.getContext('2d');
  const wrap=(t,f,w)=>{g.font=f;const out=[];for(const p of String(t).split('\n')){let l='';for(const ch of p){if(g.measureText(l+ch).width>w&&l&&!'，。；、：！？）」'.includes(ch)){out.push(l);l=ch}else l+=ch}out.push(l)}return out};
@@ -1385,7 +1386,7 @@ async function sharePic(names,note){
  if(DY){const w=(g.font=`700 44px ${NF}`,g.measureText(`台股 ${tw[1]}`).width),up=DY.index.diff>=0;T(`${up?'漲':'跌'} ${Math.abs(Math.round(DY.index.diff)).toLocaleString('en-US')} 點`,X+w+26,250,`700 38px ${NF}`,up?'#ff8a7e':'#5fd6a3');
   if(DY.money?.foreign!=null)T(`外資${yi(DY.money.foreign)}`,W-X,250,`400 36px ${NF}`,'#cfe0db','right')}
  T(`我的 ${L.length} 檔庫存`,X,352,`700 40px ${NF}`,'#d4ad62');
- const bw=(IW-60)/4;[0,1,2,3].forEach(k=>{const x=X+k*(bw+20);box(x,384,bw,216,28,'rgba(255,255,255,.08)');T(String(by(k).length),x+bw/2,500,`700 92px ${SF}`,by(k).length?COL[k]:'rgba(255,255,255,.4)','center');T(['法人偏賣','法人連買','法人偏買','沒有訊號'][k],x+bw/2,562,`700 32px ${NF}`,'#e6efec','center')});
+ const bw=(IW-60)/4;[0,1,2,3].forEach(k=>{const x=X+k*(bw+20);box(x,384,bw,216,28,'rgba(255,255,255,.08)');T(String(by(k).length),x+bw/2,500,`700 92px ${SF}`,by(k).length?COL[k]:'rgba(255,255,255,.4)','center');T(['法人調節','連續布局','偏向布局','沒有訊號'][k],x+bw/2,562,`700 32px ${NF}`,'#e6efec','center')});
  let y=690;
  ln.forEach(r=>{g.beginPath();g.arc(X+13,y-13,13,0,7);g.fillStyle=COL[r.k];g.fill();T(S[r.k].n,X+42,y,`700 38px ${NF}`,'#fff');y+=58;r.o.forEach(t=>{T(t,X+42,y,`400 34px ${NF}`,'#d6e4e0');y+=50});y+=26});
  if(vi.length){g.fillStyle='rgba(255,255,255,.16)';g.fillRect(X,y-30,IW,2);y+=38;T('可以怎麼解讀',X,y,`700 38px ${SF}`,'#d4ad62');y+=62;vi.forEach(v=>{T(v.k,X,y,`700 33px ${NF}`,'#fff');v.o.forEach(t=>{T(t,X+110,y,`400 33px ${NF}`,'#d6e4e0');y+=48});y+=18});y+=22}
