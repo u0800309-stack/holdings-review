@@ -697,6 +697,7 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
 </dialog>
 
 <script src="data.js"></script>
+<script src="sample.js"></script>
 <script>
 {
 const S=[
@@ -898,9 +899,9 @@ if(DY){
  $('flowLead').textContent=`${days[0]} 三大法人買賣超（張），只列出你庫存裡買最多和賣最多的。這天全部 ETF 賣最多的是${BY[lo[0]].name}（${lo[0]}），約 ${(Math.abs(lo[1])/1e4).toFixed(1)} 萬張。`;
 }
 const ASOF=DY?`資料日 ${md(DY.days[0])} 收盤後`:'資料日 12/18 收盤後 · 示範資料';
-const SAMPLE='0050 0052 0053 0056 0057 006203 006208 00678 00690 00701 00702 00728 00830 00861 00876 00878 00891 00894 00897 00898 00910 00911 00913 00918 00919 00920 00927 00935 00938 00939 00941 00947 00949 00956 00960 00972 00981A 00988A'.split(' ');
+const SAMPLE=window.SAMPLE?.codes?.filter(c=>BY[c]).length?window.SAMPLE.codes.filter(c=>BY[c]):'0050 0052 0053 0056 0057 006203 006208 00678 00690 00701 00702 00728 00830 00861 00876 00878 00891 00894 00897 00898 00910 00911 00913 00918 00919 00920 00927 00935 00938 00939 00941 00947 00949 00956 00960 00972 00981A 00988A'.split(' ');
 let mine=SAMPLE.slice(),filter='focus',q='',holdOpen=false,listOpen=false,lastF='focus';
-try{const v=JSON.parse(localStorage.getItem('ark-flow-codes')||'null');if(Array.isArray(v))mine=v.length===D.length&&D.every(d=>v.includes(d.code))?SAMPLE.slice():v.filter(c=>BY[c]);}catch(e){}
+try{const v=localStorage.getItem('ark-sample')==='1'?null:JSON.parse(localStorage.getItem('ark-flow-codes')||'null');if(Array.isArray(v))mine=v.length===D.length&&D.every(d=>v.includes(d.code))?SAMPLE.slice():v.filter(c=>BY[c]);if(v&&mine.length===SAMPLE.length&&SAMPLE.every(c=>mine.includes(c)))localStorage.setItem('ark-sample','1');}catch(e){}
 try{if(localStorage.getItem('ark-flow-ob')==='1')$('ob').hidden=true;}catch(e){}
 
 const yieldTag=d=>d.cmp?(d.cmp[0]==='h'?'配息高於往年':'低息・配息看增'):'';
@@ -1018,9 +1019,9 @@ $('sx').onclick=()=>$('sheet').close();
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim();render()});
 $('obx').onclick=()=>{$('ob').hidden=true;try{localStorage.setItem('ark-flow-ob','1')}catch(e){}};
-function loadSample(){mine=SAMPLE.slice();saveMine();$('msg').hidden=true;render()}
+function loadSample(){mine=SAMPLE.slice();saveMine();try{localStorage.setItem('ark-sample','1')}catch(e){}$('msg').hidden=true;render()}
 $('ex2').onclick=loadSample;
-function saveMine(){try{localStorage.setItem('ark-flow-codes',JSON.stringify(mine))}catch(e){}}
+function saveMine(){try{localStorage.removeItem('ark-sample');localStorage.setItem('ark-flow-codes',JSON.stringify(mine))}catch(e){}}
 let busy=false;
 async function addCodes(text,{quiet}={}){
  if(busy)return;
