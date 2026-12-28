@@ -420,9 +420,14 @@ nav.tab button[aria-current=true] svg{animation:pop .35s ease;color:var(--goldin
 .st-body .shbox textarea{min-height:196px;font-size:14.5px;line-height:1.6}
 .shbox label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px;color:#d6e4e0;cursor:pointer}
 .shbox input{width:20px;height:20px;accent-color:var(--gold);flex:none}
-.shrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:8px}
-.shline{display:grid;place-items:center;min-height:50px;border-radius:14px;background:#06c755;color:#06210f;font-weight:800;font-size:16px;text-decoration:none}
-.shcopy{min-height:50px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font-weight:700;font-size:14.5px}
+.shbtns{display:grid;gap:10px;margin-top:10px}
+.shbtns>*{display:grid;place-items:center;width:100%;min-height:54px;border-radius:16px;font:inherit;font-size:17px;font-weight:800;text-decoration:none;border:1px solid transparent;background:transparent;color:#fff}
+.shbtns .shline{background:#06c755;color:#06210f}
+.shbtns #shCopy{border-color:var(--gold);color:var(--gold)}
+.shbtns #shSave{background:var(--gold);color:#10201d}
+.shbtns #shAgain{border-color:rgba(255,255,255,.24);color:#cfe0db;font-weight:600;font-size:15.5px}
+#shPic{margin-top:14px}#shPic img{display:block;width:100%;border-radius:16px}#shPic p{font-size:13.5px;text-align:center;margin:8px 0 0}
+.st-next.quiet{background:rgba(255,255,255,.12);color:#fff}
 #story{width:min(440px,100%);height:min(780px,100%);max-height:100vh;margin:auto;border-radius:24px;padding:0;background:radial-gradient(120% 70% at 100% 0%,rgba(212,173,98,.25),transparent 55%),linear-gradient(180deg,var(--band),#08221e);color:#fff;overflow:hidden}
 #story[open]{display:flex;flex-direction:column}
 .st-bars{display:flex;gap:4px;padding:14px 16px 0}
@@ -893,8 +898,9 @@ if(DY){
  $('flowLead').textContent=`${days[0]} 三大法人買賣超（張），只列出你庫存裡買最多和賣最多的。這天全部 ETF 賣最多的是${BY[lo[0]].name}（${lo[0]}），約 ${(Math.abs(lo[1])/1e4).toFixed(1)} 萬張。`;
 }
 const ASOF=DY?`資料日 ${md(DY.days[0])} 收盤後`:'資料日 12/18 收盤後 · 示範資料';
-let mine=D.map(d=>d.code),filter='focus',q='',holdOpen=false,listOpen=false,lastF='focus';
-try{const v=JSON.parse(localStorage.getItem('ark-flow-codes')||'null');if(Array.isArray(v))mine=v.filter(c=>BY[c]);}catch(e){}
+const SAMPLE='0050 0052 0053 0056 0057 006203 006208 00678 00690 00701 00702 00728 00830 00861 00876 00878 00891 00894 00897 00898 00910 00911 00913 00918 00919 00920 00927 00935 00938 00939 00941 00947 00949 00956 00960 00972 00981A 00988A'.split(' ');
+let mine=SAMPLE.slice(),filter='focus',q='',holdOpen=false,listOpen=false,lastF='focus';
+try{const v=JSON.parse(localStorage.getItem('ark-flow-codes')||'null');if(Array.isArray(v))mine=v.length===D.length&&D.every(d=>v.includes(d.code))?SAMPLE.slice():v.filter(c=>BY[c]);}catch(e){}
 try{if(localStorage.getItem('ark-flow-ob')==='1')$('ob').hidden=true;}catch(e){}
 
 const yieldTag=d=>d.cmp?(d.cmp[0]==='h'?'配息高於往年':'低息・配息看增'):'';
@@ -1012,7 +1018,7 @@ $('sx').onclick=()=>$('sheet').close();
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim();render()});
 $('obx').onclick=()=>{$('ob').hidden=true;try{localStorage.setItem('ark-flow-ob','1')}catch(e){}};
-function loadSample(){mine=D.map(d=>d.code);saveMine();$('msg').hidden=true;render()}
+function loadSample(){mine=SAMPLE.slice();saveMine();$('msg').hidden=true;render()}
 $('ex2').onclick=loadSample;
 function saveMine(){try{localStorage.setItem('ark-flow-codes',JSON.stringify(mine))}catch(e){}}
 let busy=false;
@@ -1304,18 +1310,63 @@ function shareUrl(t){
  const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
  return phone||!APP_URL?'https://line.me/R/share?text='+encodeURIComponent(t+(APP_URL?'\n'+APP_URL:'')):`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(APP_URL)}&text=${encodeURIComponent(t)}`;
 }
+// 結果圖：1080 寬，高度依內容
+async function sharePic(names,note){
+ const L=mine.map(c=>BY[c]).filter(Boolean),by=k=>L.filter(d=>d.s===k),tw=M.find(x=>x[0].includes('加權'));
+ const day=DY?md(DY.days[0]):'12/18',j=note?jGet().find(x=>x.d===dkey()):null,W=1080,X=84,IW=W-X*2;
+ const SF='"Noto Serif TC","Noto Serif CJK TC",serif',NF='"Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif';
+ const COL=['#f0b45a','#ff6b5e','#f3aaa2','#8fa8a1'];
+ const rows=names?[0,1,2].map(k=>({k,a:by(k)})).filter(r=>r.a.length):[];
+ const all='庫存複盤我的檔今天盤後觀察台股外資投信買超賣億元漲跌點燈號只整理法人不是建議連偏沒有明顯訊壓警等0123456789,/'+L.map(d=>d.name+d.code).join('')+(j?j.t:'');
+ if(document.fonts?.load)await Promise.race([Promise.all([`700 40px "Noto Serif TC"`,`700 34px "Noto Sans TC"`,`400 30px "Noto Sans TC"`].map(f=>document.fonts.load(f,all))),new Promise(r=>setTimeout(r,4000))]);
+ const c=document.createElement('canvas'),g=c.getContext('2d');
+ const wrap=(t,f,w)=>{g.font=f;const out=[];for(const p of String(t).split('\n')){let l='';for(const ch of p){if(g.measureText(l+ch).width>w&&l){out.push(l);l=ch}else l+=ch}out.push(l)}return out};
+ const ln=rows.map(r=>{g.font=`400 34px ${NF}`;const items=r.a.slice(0,8).map(d=>`${d.name} ${d.code}`),o=[];let l='';items.forEach(it=>{const n=l?l+'、'+it:it;if(l&&g.measureText(n).width>IW-30){o.push(l+'、');l=it}else l=n});o.push(l+(r.a.length>8?` 等 ${r.a.length} 檔`:''));return{...r,o}});
+ const nl=j?wrap(j.t,`400 34px ${NF}`,IW-72):[];
+ let H=700;ln.forEach(r=>H+=68+r.o.length*50+16);if(nl.length)H+=130+nl.length*52;H=Math.max(1080,H+150);
+ c.width=W;c.height=H;
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#134740');bg.addColorStop(1,'#08221e');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const gl=g.createRadialGradient(W,0,0,W,0,760);gl.addColorStop(0,'rgba(212,173,98,.32)');gl.addColorStop(1,'rgba(212,173,98,0)');g.fillStyle=gl;g.fillRect(0,0,W,H);
+ const T=(t,x,y,f,col,al='left')=>{g.font=f;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)};
+ const box=(x,y,w,h,r,col)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fillStyle=col;g.fill()};
+ T('庫存複盤',X,160,`700 84px ${SF}`,'#fff');T(`${day} 盤後`,W-X,156,`700 38px ${NF}`,'#d4ad62','right');
+ T(`台股 ${tw[1]}`,X,250,`700 44px ${NF}`,'#fff');
+ if(DY){const w=(g.font=`700 44px ${NF}`,g.measureText(`台股 ${tw[1]}`).width),up=DY.index.diff>=0;T(`${up?'漲':'跌'} ${Math.abs(Math.round(DY.index.diff)).toLocaleString('en-US')} 點`,X+w+26,250,`700 38px ${NF}`,up?'#ff8a7e':'#5fd6a3');
+  if(DY.money?.foreign!=null)T(`外資${yi(DY.money.foreign)}`,W-X,250,`400 36px ${NF}`,'#cfe0db','right')}
+ T(`我的 ${L.length} 檔庫存`,X,352,`700 40px ${NF}`,'#d4ad62');
+ const bw=(IW-60)/4;[0,1,2,3].forEach(k=>{const x=X+k*(bw+20);box(x,384,bw,216,28,'rgba(255,255,255,.08)');T(String(by(k).length),x+bw/2,500,`700 92px ${SF}`,by(k).length?COL[k]:'rgba(255,255,255,.4)','center');T(['賣壓警訊','法人連買','法人偏買','沒有訊號'][k],x+bw/2,562,`700 32px ${NF}`,'#e6efec','center')});
+ let y=690;
+ ln.forEach(r=>{g.beginPath();g.arc(X+13,y-13,13,0,7);g.fillStyle=COL[r.k];g.fill();T(S[r.k].n,X+42,y,`700 38px ${NF}`,'#fff');y+=58;r.o.forEach(t=>{T(t,X+42,y,`400 34px ${NF}`,'#d6e4e0');y+=50});y+=26});
+ if(nl.length){box(X,y-34,IW,88+nl.length*52,28,'rgba(212,173,98,.14)');T('我的觀察',X+36,y+22,`700 32px ${NF}`,'#d4ad62');nl.forEach((t,i)=>T(t,X+36,y+76+i*52,`400 34px ${NF}`,'#fff'))}
+ T('燈號只整理法人買賣超，不是買賣建議',X,H-(APP_URL?104:64),`400 27px ${NF}`,'#a9c0ba');
+ if(APP_URL)T(APP_URL.replace(/^https?:\/\//,'').replace(/\/$/,''),X,H-60,`700 27px ${NF}`,'#d4ad62');
+ const blob=await new Promise(r=>c.toBlob(r,'image/png'));return blob?{blob,url:c.toDataURL('image/png')}:null;
+}
 function shareInit(){
- const x=$('shTxt');if(!x)return;
- const link=()=>{$('shLine').href=shareUrl(x.value.trim())},fill=()=>{x.value=shareText($('shNames').checked,$('shNote')?.checked);link()};
+ const x=$('shTxt');if(!x)return;let pic=null;
+ const link=()=>{$('shLine').href=shareUrl(x.value.trim())},fill=()=>{x.value=shareText($('shNames').checked,$('shNote')?.checked);link();$('shPic').innerHTML='';pic=sharePic($('shNames').checked,$('shNote')?.checked).catch(()=>null)};
  fill();x.oninput=link;$('shNames').onchange=fill;if($('shNote'))$('shNote').onchange=fill;
+ $('shAgain').onclick=()=>{SL=storySlides();storyShow(0)};
+ $('shSave').onclick=async()=>{
+  const b=$('shSave'),t=b.textContent;b.disabled=true;b.textContent='圖片準備中…';
+  const cv=await pic,box=$('shPic');b.disabled=false;b.textContent=t;
+  if(!cv){box.innerHTML='<p>圖片沒有做成功，請再按一次。</p>';pic=sharePic($('shNames').checked,$('shNote')?.checked).catch(()=>null);return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+  const name=`庫存複盤_${(DY?DY.days[0]:'2026-12-18')}.png`,file=new File([cv.blob],name,{type:'image/png'});
+  box.innerHTML='<img alt="今天的複盤結果圖"><p></p>';box.querySelector('img').src=cv.url;
+  box.querySelector('p').textContent=ios?'選「儲存影像」就會進相簿；也可以長按圖片儲存。':'圖片已下載，手機可以在相簿或下載項目找到；也可以長按圖片儲存。';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(ios&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(cv.blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+ };
  $('shCopy').onclick=async()=>{const t=x.value.trim()+(APP_URL?'\n'+APP_URL:'');let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){x.select();ok=document.execCommand('copy')}
-  $('shCopy').textContent=ok?'已複製':'請手動複製';setTimeout(()=>{if($('shCopy'))$('shCopy').textContent='複製文字'},1800)};
+  $('shCopy').textContent=ok?'已複製':'請手動複製';setTimeout(()=>{if($('shCopy'))$('shCopy').textContent='複製結果文字'},1800)};
 }
 function shareBox(){
  if(!mine.length)return '';
  return `<div class="shbox"><h3>分享複盤結果</h3><textarea id="shTxt" maxlength="600" aria-label="要分享的文字"></textarea>
  <label><input type="checkbox" id="shNames" checked>附上股票名稱</label>${jGet().some(x=>x.d===dkey())?'<label><input type="checkbox" id="shNote">附上我今天寫的觀察</label>':''}
- <div class="shrow"><a class="shline" id="shLine" target="_blank" rel="noopener" href="https://line.me/">分享到 LINE</a><button type="button" class="shcopy" id="shCopy">複製文字</button></div></div>`;
+ <div class="shbtns"><a class="shline" id="shLine" target="_blank" rel="noopener" href="https://line.me/">傳到 LINE</a><button type="button" id="shCopy">複製結果文字</button><button type="button" id="shSave">存到手機相簿</button><button type="button" id="shAgain">重新複盤一次</button></div><div id="shPic" aria-live="polite"></div></div>`;
 }
 $('shGo').onclick=()=>{storyOpen();storyShow(SL.length-1);setTimeout(()=>document.querySelector('.shbox')?.scrollIntoView({block:'start'}),60)};
 function storyShow(i){
@@ -1324,7 +1375,7 @@ function storyShow(i){
  $('stBars').innerHTML=SL.map((_,k)=>`<i class="${k<=si?'on':''}"></i>`).join('');
  const html=SL[si]==='END'?storyEnd():SL[si];
  $('stBody').innerHTML=`<div class="st-slide">${html}</div>`;gloss($('stBody'));shareInit();$('stBody').scrollTop=0;
- $('stPrev').disabled=si===0;$('stNext').textContent=SL[si]==='END'?'回到今日':si===SL.length-2?'完成今天的複盤':'下一張';
+ $('stPrev').disabled=si===0;$('stNext').classList.toggle('quiet',SL[si]==='END');$('stNext').textContent=SL[si]==='END'?'回到今日':si===SL.length-2?'完成今天的複盤':'下一張';
 }
 function storyOpen(){SL=storySlides();const d=$('story');if(d.showModal)d.showModal();else d.setAttribute('open','');storyShow(0)}
 function storyClose(){const nt=$('stNote');if(nt&&nt.value.trim())jAdd(nt.value.trim());const d=$('story');d.close?d.close():d.removeAttribute('open');storyBtn()}
