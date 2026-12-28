@@ -413,12 +413,22 @@ nav.tab button[aria-current=true] svg{animation:pop .35s ease;color:var(--goldin
 @keyframes pl{0%{box-shadow:0 0 0 0 rgba(16,32,29,.45)}70%{box-shadow:0 0 0 10px rgba(16,32,29,0)}100%{box-shadow:0 0 0 0 rgba(16,32,29,0)}}
 .nextup{margin:10px 2px 0;font-size:12.5px;color:#cfe0db;text-align:center}
 .nextup b{color:var(--gold)}
+.shgo{display:block;width:100%;min-height:46px;margin-top:10px;border:1px solid rgba(255,255,255,.28);border-radius:16px;background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:15px}
+.shgo[hidden]{display:none}
+.shbox{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.shbox h3{font-size:20px;color:#fff;margin-bottom:10px}
+.st-body .shbox textarea{min-height:196px;font-size:14.5px;line-height:1.6}
+.shbox label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px;color:#d6e4e0;cursor:pointer}
+.shbox input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.shrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:8px}
+.shline{display:grid;place-items:center;min-height:50px;border-radius:14px;background:#06c755;color:#06210f;font-weight:800;font-size:16px;text-decoration:none}
+.shcopy{min-height:50px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font-weight:700;font-size:14.5px}
 #story{width:min(440px,100%);height:min(780px,100%);max-height:100vh;margin:auto;border-radius:24px;padding:0;background:radial-gradient(120% 70% at 100% 0%,rgba(212,173,98,.25),transparent 55%),linear-gradient(180deg,var(--band),#08221e);color:#fff;overflow:hidden}
 #story[open]{display:flex;flex-direction:column}
 .st-bars{display:flex;gap:4px;padding:14px 16px 0}
 .st-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;position:relative}
 .st-bars i.on::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:left;animation:grow .35s ease both}
-.st-x{position:absolute;right:12px;top:22px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px}
+.st-x{position:absolute;z-index:3;right:12px;top:22px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px}
 .st-body{flex:1;overflow:auto;padding:34px 24px 12px}
 .st-body .k{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.1em}
 .st-body h2{font-size:27px;line-height:1.35;margin:8px 0 14px;color:#fff}
@@ -527,6 +537,7 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
  <div class="wrap">
   <div class="mkt" id="mkt"></div>
   <button type="button" class="cta story-go" id="storyGo" hidden><span class="pulse"></span><span id="storyGoT">開始今天的複盤</span><small>約 1 分鐘</small></button>
+  <button type="button" class="shgo" id="shGo" hidden>分享到 LINE</button>
   <p class="nextup" id="nextup"></p>
   <div class="mine-h"><small class="eyebrow">我的庫存</small>
   <h1 id="ht">今天的庫存複盤</h1>
@@ -1276,19 +1287,48 @@ function storyEnd(){
  const v=ritGet(),t=v.total||1,{cur,next}=level(t);
  const pct=next?Math.min(100,Math.round((t-cur[0])/(next[0]-cur[0])*100)):100;
  const bursts=RM?'':`<div class="burst2">${Array.from({length:16},(_,i)=>{const a=i/16*Math.PI*2,d=60+((i*37)%30);return `<i style="--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;animation-delay:${(i%5)*.03}s"></i>`}).join('')}</div>`;
- return `${bursts}<span class="k">完成</span><h2>今天的複盤完成了</h2><div class="big num">${t}</div><p>累積複盤天數${v.streak>1?`，連續 ${v.streak} 天`:''}</p><span class="lv">${cur[1]}</span>${next?`<div class="meterx"><span style="width:${pct}%"></span></div><p style="font-size:13px;opacity:.8">再複盤 ${next[0]-t} 天升到「${next[1]}」</p>`:''}<p style="margin-top:14px">下次新資料：<b>${nextUpdate()}</b> 左右。到時候再花 1 分鐘看看有什麼變化。</p>`;
+ return `${bursts}<span class="k">完成</span><h2>今天的複盤完成了</h2><div class="big num">${t}</div><p>累積複盤天數${v.streak>1?`，連續 ${v.streak} 天`:''}</p><span class="lv">${cur[1]}</span>${next?`<div class="meterx"><span style="width:${pct}%"></span></div><p style="font-size:13px;opacity:.8">再複盤 ${next[0]-t} 天升到「${next[1]}」</p>`:''}<p style="margin-top:14px">下次新資料：<b>${nextUpdate()}</b> 左右。到時候再花 1 分鐘看看有什麼變化。</p>${shareBox()}`;
 }
+// 分享文字：送出前先讓使用者看到、可以改；觀察筆記預設不附
+function shareText(names,note){
+ const L=mine.map(c=>BY[c]).filter(Boolean),by=k=>L.filter(d=>d.s===k),tw=M.find(x=>x[0].includes('加權'));
+ const ls=a=>a.slice(0,5).map(d=>`${d.name} ${d.code}`).join('、')+(a.length>5?` 等 ${a.length} 檔`:'');
+ const row=(ic,k)=>{const a=by(k);return `${ic} ${S[k].n} ${a.length} 檔${names&&a.length?`：${ls(a)}`:''}`};
+ const day=DY?md(DY.days[0]):'12/18',j=jGet().find(x=>x.d===dkey());
+ return [`【庫存複盤】${day} 盤後`,DY?`台股 ${tw[1]}（${DY.index.diff>=0?'漲':'跌'} ${Math.abs(Math.round(DY.index.diff)).toLocaleString('en-US')} 點）${DY.money?.foreign!=null?`，外資${yi(DY.money.foreign)}`:''}`:'','',
+  `我的 ${L.length} 檔庫存：`,row('🟠',0),row('🔴',1),row('🩷',2),`⚪ ${S[3].n} ${by(3).length} 檔`,
+  note&&j?`\n我的觀察：${j.t}`:'','','燈號只整理法人買賣超，不是買賣建議。'].filter((x,i,a)=>x!==''||(a[i-1]&&a[i-1]!=='')).join('\n');
+}
+const APP_URL=/^https?:/.test(location.protocol)?location.origin+location.pathname:'';
+function shareUrl(t){
+ const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+ return phone||!APP_URL?'https://line.me/R/share?text='+encodeURIComponent(t+(APP_URL?'\n'+APP_URL:'')):`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(APP_URL)}&text=${encodeURIComponent(t)}`;
+}
+function shareInit(){
+ const x=$('shTxt');if(!x)return;
+ const link=()=>{$('shLine').href=shareUrl(x.value.trim())},fill=()=>{x.value=shareText($('shNames').checked,$('shNote')?.checked);link()};
+ fill();x.oninput=link;$('shNames').onchange=fill;if($('shNote'))$('shNote').onchange=fill;
+ $('shCopy').onclick=async()=>{const t=x.value.trim()+(APP_URL?'\n'+APP_URL:'');let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){x.select();ok=document.execCommand('copy')}
+  $('shCopy').textContent=ok?'已複製':'請手動複製';setTimeout(()=>{if($('shCopy'))$('shCopy').textContent='複製文字'},1800)};
+}
+function shareBox(){
+ if(!mine.length)return '';
+ return `<div class="shbox"><h3>分享複盤結果</h3><textarea id="shTxt" maxlength="600" aria-label="要分享的文字"></textarea>
+ <label><input type="checkbox" id="shNames" checked>附上股票名稱</label>${jGet().some(x=>x.d===dkey())?'<label><input type="checkbox" id="shNote">附上我今天寫的觀察</label>':''}
+ <div class="shrow"><a class="shline" id="shLine" target="_blank" rel="noopener" href="https://line.me/">分享到 LINE</a><button type="button" class="shcopy" id="shCopy">複製文字</button></div></div>`;
+}
+$('shGo').onclick=()=>{storyOpen();storyShow(SL.length-1);setTimeout(()=>document.querySelector('.shbox')?.scrollIntoView({block:'start'}),60)};
 function storyShow(i){
  const nt=$('stNote');if(nt&&nt.value.trim())jAdd(nt.value.trim());
  si=Math.max(0,Math.min(SL.length-1,i));
  $('stBars').innerHTML=SL.map((_,k)=>`<i class="${k<=si?'on':''}"></i>`).join('');
  const html=SL[si]==='END'?storyEnd():SL[si];
- $('stBody').innerHTML=`<div class="st-slide">${html}</div>`;gloss($('stBody'));
+ $('stBody').innerHTML=`<div class="st-slide">${html}</div>`;gloss($('stBody'));shareInit();$('stBody').scrollTop=0;
  $('stPrev').disabled=si===0;$('stNext').textContent=SL[si]==='END'?'回到今日':si===SL.length-2?'完成今天的複盤':'下一張';
 }
 function storyOpen(){SL=storySlides();const d=$('story');if(d.showModal)d.showModal();else d.setAttribute('open','');storyShow(0)}
 function storyClose(){const nt=$('stNote');if(nt&&nt.value.trim())jAdd(nt.value.trim());const d=$('story');d.close?d.close():d.removeAttribute('open');storyBtn()}
-function storyBtn(){const v=ritGet(),done=['f','o','l'].every(k=>v.done[k]);$('storyGo').classList.toggle('done',done);$('storyGoT').textContent=done?'今天已完成，再看一次':'開始今天的複盤';$('nextup').innerHTML=mine.length?`下次新資料：<b>${nextUpdate()} 左右</b>`:''}
+function storyBtn(){const v=ritGet(),done=['f','o','l'].every(k=>v.done[k]);$('storyGo').classList.toggle('done',done);$('shGo').hidden=!done||!mine.length;$('storyGoT').textContent=done?'今天已完成，再看一次':'開始今天的複盤';$('nextup').innerHTML=mine.length?`下次新資料：<b>${nextUpdate()} 左右</b>`:''}
 $('storyGo').onclick=storyOpen;$('stX').onclick=storyClose;$('stPrev').onclick=()=>storyShow(si-1);
 $('stNext').onclick=()=>{if(SL[si]==='END'){storyClose();return}storyShow(si+1)};
 $('stBody').addEventListener('click',e=>{const b=e.target.closest('[data-st-open]');if(b){storyClose();openSheet(b.dataset.stOpen)}});
