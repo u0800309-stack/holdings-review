@@ -1,8 +1,12 @@
 """抓證交所、櫃買中心盤後資料，寫成 data.js。只用標準函式庫。"""
-import datetime as dt, json, pathlib, re, sys, time, urllib.request
+import csv, datetime as dt, io, json, pathlib, re, sys, time, urllib.request
 
 TZ = dt.timezone(dt.timedelta(hours=8))
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data.js"
+SAMPLE = OUT.with_name("sample.js")
+# 試算表「公開代號」分頁（只有代號，沒有股數和成本）
+SHEET = ("https://docs.google.com/spreadsheets/d/e/2PACX-1vTjqIKHlguHRqzPT8TH6mNatWasDxFt25bzHOlvVWqa8jwXer3t0uvKGy89laPSw4Ly2oXpOAO2udT5"
+         "/pub?gid=771228&single=true&output=csv")
 KEEP = 5  # 保留最近幾個交易日
 TWSE = "https://www.twse.com.tw/rwd/zh"
 TPEX = "https://www.tpex.org.tw/www/zh-tw"
@@ -149,6 +153,23 @@ def current():
         return {}
 
 
+def sync_sample():
+    """範例庫存跟著試算表走；讀不到或內容不對時，保留上一次的清單。"""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(SHEET, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as r:
+            rows = list(csv.reader(io.StringIO(r.read().decode("utf-8-sig"))))
+        if not rows or rows[0][0].strip() != "代號":
+            raise ValueError("分頁格式不對")
+        codes = list(dict.fromkeys(x[0].strip().upper() for x in rows[1:] if x and want(x[0].strip().upper())))
+        if not codes:
+            raise ValueError("沒有讀到代號")
+        at = rows[1][1].strip() if len(rows[1]) > 1 else ""
+        SAMPLE.write_text("window.SAMPLE=" + json.dumps({"at": at, "codes": codes}, ensure_ascii=False) + ";\n", "utf-8")
+        print("範例庫存", at, len(codes), "檔")
+    except Exception as e:
+        print(f"::warning::範例庫存沒有更新：{e}")
+
+
 def main():
     now = dt.datetime.now(TZ)
     today = now.date()
@@ -209,4 +230,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sync_sample()
     main()
