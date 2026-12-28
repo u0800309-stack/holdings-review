@@ -420,6 +420,12 @@ nav.tab button[aria-current=true] svg{animation:pop .35s ease;color:var(--goldin
 .st-body .shbox textarea{min-height:196px;font-size:14.5px;line-height:1.6}
 .shbox label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px;color:#d6e4e0;cursor:pointer}
 .shbox input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.shseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.08);margin:0 0 10px}
+.shseg button{min-height:44px;border:0;border-radius:11px;background:transparent;color:#cfe0db;font-weight:700;font-size:15px}
+.shseg button[aria-pressed=true]{background:#f1f6f4;color:#10201d}
+.st-body .shtip{font-size:14px;margin:-4px 0 10px}
+.st-body .shbox #shTxt{min-height:300px}
+.shbtns #shMore{border-color:rgba(255,255,255,.4)}.shbtns [hidden]{display:none}
 .shbtns{display:grid;gap:10px;margin-top:10px}
 .shbtns>*{display:grid;place-items:center;width:100%;min-height:54px;border-radius:16px;font:inherit;font-size:17px;font-weight:800;text-decoration:none;border:1px solid transparent;background:transparent;color:#fff}
 .shbtns .shline{background:#06c755;color:#06210f}
@@ -542,7 +548,7 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
  <div class="wrap">
   <div class="mkt" id="mkt"></div>
   <button type="button" class="cta story-go" id="storyGo" hidden><span class="pulse"></span><span id="storyGoT">開始今天的複盤</span><small>約 1 分鐘</small></button>
-  <button type="button" class="shgo" id="shGo" hidden>分享到 LINE</button>
+  <button type="button" class="shgo" id="shGo" hidden>看複盤文章，分享到 LINE</button>
   <p class="nextup" id="nextup"></p>
   <div class="mine-h"><small class="eyebrow">我的庫存</small>
   <h1 id="ht">今天的庫存複盤</h1>
@@ -1306,6 +1312,25 @@ function shareText(names,note){
   `我的 ${L.length} 檔庫存：`,row('🟠',0),row('🔴',1),row('🩷',2),`⚪ ${S[3].n} ${by(3).length} 檔`,
   note&&j?`\n我的觀察：${j.t}`:'','','燈號只整理法人買賣超，不是買賣建議。'].filter((x,i,a)=>x!==''||(a[i-1]&&a[i-1]!=='')).join('\n');
 }
+// 依當天資料寫成一篇文章；每一句都來自燈號和買賣超，不寫預測
+function articleText(names,note){
+ const L=mine.map(c=>BY[c]).filter(Boolean),by=k=>L.filter(d=>d.s===k),tw=M.find(x=>x[0].includes('加權'));
+ const day=DY?md(DY.days[0]):'12/18',warn=by(0),buy=[...by(1),...by(2)],lit=warn.length+buy.length,j=note?jGet().find(x=>x.d===dkey()):null;
+ const n=x=>Math.abs(x).toLocaleString('en-US'),bs=x=>x===0?'沒有買賣超':`${x>0?'買超':'賣超'} ${n(x)} 張`;
+ const one=d=>{const r=R[d.code];if(!r)return `・${d.name}（${d.code}）`;const t=sum(r.t.slice(0,3)),c=r.chg;return `・${d.name}（${d.code}）：近三天法人合計${bs(t)}，今天${c===0?'平盤':`${c>0?'漲':'跌'} ${Math.abs(c).toFixed(2)}%`}`};
+ const list=a=>a.slice(0,5).map(one).concat(a.length>5?[`・另外還有 ${a.length-5} 檔`]:[]);
+ const P=[`${day} 庫存複盤｜${lit===L.length?`${lit} 檔都亮燈`:lit?`${L.length} 檔裡，先看這 ${lit} 檔`:`${L.length} 檔都沒有明顯訊號`}`,''];
+ if(DY){const f=DY.money?.foreign,g=DY.money?.trust;P.push(`今天台股收在 ${tw[1]}，${DY.index.diff>=0?'漲':'跌'} ${n(Math.round(DY.index.diff))} 點。${f!=null?`外資${yi(f)}${g!=null?`，投信${yi(g)}`:''}。`:''}`,'')}
+ P.push(`我的 ${L.length} 檔庫存，${lit===L.length?'今天全部亮燈。':lit?`有 ${lit} 檔亮燈，其他 ${L.length-lit} 檔沒有明顯訊號，可以晚點再看。`:'法人的方向都不明顯，今天不用急著做什麼。'}`,'');
+ if(warn.length)P.push(`【先留意：賣壓警訊 ${warn.length} 檔】`,...(names?list(warn):[]),...(names?[]:['法人在賣，先排在最前面看。']),'');
+ if(buy.length)P.push(`【法人在買：${buy.length} 檔】`,...(names?list(buy):['法人站在買方，看看買盤能不能延續。']),'');
+ if(names){const m=L.filter(d=>R[d.code]).map(d=>[d,R[d.code].t[0]]).sort((a,b)=>b[1]-a[1]),hi=m[0],lo=m[m.length-1];
+  if(m.length>1&&(hi[1]>0||lo[1]<0))P.push('【今天法人動作最大】',...(hi[1]>0?[`・買最多：${hi[0].name}，${n(hi[1])} 張`]:[]),...(lo[1]<0?[`・賣最多：${lo[0].name}，${n(lo[1])} 張`]:[]),'')}
+ if(j)P.push('【我的觀察】',j.t,'');
+ P.push('【下次複盤要看】',...(warn.length?['・亮賣壓警訊的，法人賣超有沒有減少']:[]),...(buy.length?['・法人在買的，買超能不能延續']:[]),...(lit?[]:['・有沒有新的燈號亮起來']),'','燈號只整理法人買賣超，不是買賣建議。');
+ return P.join('\n');
+}
+const PROMO='想做更深度的複盤，可以找奶雞哥當你的擺渡人，編號 J00003。';
 const APP_URL=/^https?:/.test(location.protocol)?location.origin+location.pathname:'';
 function shareUrl(t){
  const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
@@ -1345,8 +1370,10 @@ async function sharePic(names,note){
 }
 function shareInit(){
  const x=$('shTxt');if(!x)return;let pic=null;
- const link=()=>{$('shLine').href=shareUrl(x.value.trim())},fill=()=>{x.value=shareText($('shNames').checked,$('shNote')?.checked);link();$('shPic').innerHTML='';pic=sharePic($('shNames').checked,$('shNote')?.checked).catch(()=>null)};
- fill();x.oninput=link;$('shNames').onchange=fill;if($('shNote'))$('shNote').onchange=fill;
+ const link=()=>{$('shLine').href=shareUrl(x.value.trim())},fill=()=>{const nm=$('shNames').checked,nt=$('shNote')?.checked,ar=$('shArt').getAttribute('aria-pressed')==='true';x.value=(ar?articleText:shareText)(nm,nt)+($('shPro').checked?'\n\n'+PROMO:'');$('shCopy').textContent=ar?'複製文章':'複製結果文字';link();$('shPic').innerHTML='';pic=sharePic($('shNames').checked,$('shNote')?.checked).catch(()=>null)};
+ fill();x.oninput=link;[$('shArt'),$('shShort')].forEach(b=>b.onclick=()=>{$('shArt').setAttribute('aria-pressed',b===$('shArt'));$('shShort').setAttribute('aria-pressed',b===$('shShort'));fill();x.scrollTop=0});$('shPro').onchange=fill;
+ if(navigator.share){const o=$('shMore');o.hidden=false;o.onclick=async()=>{try{await navigator.share({text:x.value.trim()+(APP_URL?'\n'+APP_URL:'')})}catch(e){}}}
+ $('shNames').onchange=fill;if($('shNote'))$('shNote').onchange=fill;
  $('shAgain').onclick=()=>{SL=storySlides();storyShow(0)};
  $('shSave').onclick=async()=>{
   const b=$('shSave'),t=b.textContent;b.disabled=true;b.textContent='圖片準備中…';
@@ -1361,13 +1388,13 @@ function shareInit(){
   const a=document.createElement('a');a.href=URL.createObjectURL(cv.blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
  };
  $('shCopy').onclick=async()=>{const t=x.value.trim()+(APP_URL?'\n'+APP_URL:'');let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){x.select();ok=document.execCommand('copy')}
-  $('shCopy').textContent=ok?'已複製':'請手動複製';setTimeout(()=>{if($('shCopy'))$('shCopy').textContent='複製結果文字'},1800)};
+  $('shCopy').textContent=ok?'已複製':'請手動複製';setTimeout(()=>{if($('shCopy'))$('shCopy').textContent=$('shArt').getAttribute('aria-pressed')==='true'?'複製文章':'複製結果文字'},1800)};
 }
 function shareBox(){
  if(!mine.length)return '';
- return `<div class="shbox"><h3>分享複盤結果</h3><textarea id="shTxt" maxlength="600" aria-label="要分享的文字"></textarea>
+ return `<div class="shbox"><h3>你的複盤文章寫好了</h3><p class="shtip">可以直接改內容，再複製或傳出去。</p><div class="shseg" role="group" aria-label="內容長度"><button type="button" id="shArt" aria-pressed="true">完整文章</button><button type="button" id="shShort" aria-pressed="false">重點短版</button></div><textarea id="shTxt" maxlength="1500" aria-label="要分享的文字"></textarea>
  <label><input type="checkbox" id="shNames" checked>附上股票名稱</label>${jGet().some(x=>x.d===dkey())?'<label><input type="checkbox" id="shNote">附上我今天寫的觀察</label>':''}
- <div class="shbtns"><a class="shline" id="shLine" target="_blank" rel="noopener" href="https://line.me/">傳到 LINE</a><button type="button" id="shCopy">複製結果文字</button><button type="button" id="shSave">存到手機相簿</button><button type="button" id="shAgain">重新複盤一次</button></div><div id="shPic" aria-live="polite"></div></div>`;
+ <label><input type="checkbox" id="shPro" checked>附上擺渡人資訊</label><div class="shbtns"><a class="shline" id="shLine" target="_blank" rel="noopener" href="https://line.me/">傳到 LINE</a><button type="button" id="shCopy">複製結果文字</button><button type="button" id="shSave">存到手機相簿</button><button type="button" id="shMore" hidden>用其他 APP 分享</button><button type="button" id="shAgain">重新複盤一次</button></div><div id="shPic" aria-live="polite"></div></div>`;
 }
 $('shGo').onclick=()=>{storyOpen();storyShow(SL.length-1);setTimeout(()=>document.querySelector('.shbox')?.scrollIntoView({block:'start'}),60)};
 function storyShow(i){
