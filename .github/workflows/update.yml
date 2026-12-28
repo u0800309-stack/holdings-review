@@ -1,9 +1,10 @@
 name: 每日盤後更新
 on:
-  schedule: # UTC；台灣時間為平日 15:52、16:37、17:23，已更新就會跳過
+  schedule: # UTC；台灣時間為平日 15:52、16:37、17:23、18:07，已更新就會跳過；庫存代號每次都同步
     - cron: "52 7 * * 1-5"
     - cron: "37 8 * * 1-5"
     - cron: "23 9 * * 1-5"
+    - cron: "7 10 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -u scripts/update.py
       - run: |
-          git add data.js
+          git add .
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
