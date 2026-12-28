@@ -554,8 +554,8 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
   <div class="inp panel" id="inp" data-v="hold">
    <div class="ih"><div><b id="mine">我的庫存</b><small class="ihs">新加的排在最下面</small></div>
     <span class="sact"><button type="button" class="pill sm" id="ex2">帶入範例</button><button type="button" class="pill sm ghost" id="clr">一鍵清除</button></span></div>
-   <div class="addrow"><input id="codes" type="text" autocomplete="off" autocapitalize="characters" enterkeyhint="done" placeholder="例如 0050、00919" aria-label="輸入 ETF 代號"><button class="btn" id="go" type="button">新增</button></div>
-   <p class="hint tiny">目前收錄 40 檔台股 ETF，一次可以貼好幾檔</p>
+   <div class="addrow"><input id="codes" type="text" autocomplete="off" autocapitalize="characters" enterkeyhint="done" placeholder="例如 0050、2330" aria-label="輸入台股或 ETF 代號"><button class="btn" id="go" type="button">新增</button></div>
+   <p class="hint tiny">台股和 ETF 代號都可以，一次可以貼好幾檔</p>
    <p class="msg" id="msg" hidden></p>
    <p class="src" id="src" hidden></p>
    <button type="button" class="hmore" id="hmore" hidden></button>
@@ -580,7 +580,7 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
 
  <section id="macro" data-v="macro">
   <h2>三大央行都在升息，科技股剛大反彈</h2>
-  <p class="lead">總經快照，2026/12/27 整理（台股資料到 12/24 收盤）。先看這些消息流到你庫存的哪幾類，再往下看每一則。</p>
+  <p class="lead">總經快照，2026/12/27 整理，不會每天更新（台股大盤除外）。先看這些消息流到你庫存的哪幾類，再往下看每一則。</p>
   <div class="flowmap panel" id="fmap"></div>
   <div class="mx" id="mx"></div>
   <h2 style="margin-top:26px;font-size:20px">總經怎麼影響你的 ETF</h2>
@@ -598,7 +598,7 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
 
  <section id="flow" data-v="stocks">
   <h2>法人買最多、賣最多的 ETF</h2>
-  <p class="lead">12/23 三大法人買賣超（張），只列出在你庫存裡的。這天賣最多的是主動中信台灣收益（00406A），約 108.7 萬張。</p>
+  <p class="lead" id="flowLead">12/23 三大法人買賣超（張），只列出在你庫存裡的。這天賣最多的是主動中信台灣收益（00406A），約 108.7 萬張。</p>
   <div id="fl" style="margin-top:12px"></div>
   <p class="cap">紅色是買超、綠色是賣超。這是各檔各自的買賣方向，不代表錢從左邊流到右邊。</p>
  </section>
@@ -625,7 +625,7 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
 
 <footer class="wrap">
  <p>資料來源：臺灣證券交易所、櫃買中心公布的三大法人買賣超；預估殖利率為本工具整理的預估值（2026/12/17 擷取）。</p>
- <p>這一版是設計示範：今日重點、總經和法人排行更新到 2026/12/24 收盤；各檔燈號和逐日明細仍是 2026/12/18 盤後的存檔資料，逐日明細只收錄 4 檔；目前只收錄內建的 40 檔台股 ETF，不會自動更新。法人買賣超不等於 ETF 申購贖回，也不代表未來漲跌。</p>
+ <p>燈號、逐日買賣超、大盤和法人排行，在台股開盤日下午 4 點左右自動更新。總經、美股和個股焦點是 2026/12/27 整理的內容，不會自動更新。法人買賣超不等於 ETF 申購贖回，也不代表未來漲跌。</p>
 </footer>
 <nav class="tab" aria-label="功能導覽">
  <button data-go="home" aria-current="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>今日</button>
@@ -640,8 +640,8 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
  <div class="sh"><div><h3 id="gt">三分鐘學會庫存複盤</h3><p class="gsub">把持股放進來，每天看法人動向和公司焦點。</p></div><button class="x" id="gx" aria-label="關閉">×</button></div>
  <div class="gd">
   <section class="gs" style="--i:0"><span class="gn">1</span><h4>新增你的持股</h4>
-   <p>在「我的庫存」輸入<b>台股 ETF 代號</b>，按<b>新增</b>或 Enter。一次可以貼好幾檔，用逗號或空格隔開。想先試試看，按<b>帶入範例</b>。</p>
-   <div class="gv" aria-hidden="true"><div class="gv-in"><span>0050, 00919</span><b>新增</b></div></div></section>
+   <p>在「我的庫存」輸入<b>台股或 ETF 代號</b>，按<b>新增</b>或 Enter。一次可以貼好幾檔，用逗號或空格隔開。想先試試看，按<b>帶入範例</b>。</p>
+   <div class="gv" aria-hidden="true"><div class="gv-in"><span>0050, 2330</span><b>新增</b></div></div></section>
   <section class="gs" style="--i:1"><span class="gn">2</span><h4>清單會一直往下加</h4>
    <p>每加一檔就排到最後一行，下面附一句<b>重點</b>。不要的按 <b>×</b> 移除。</p>
    <div class="gv" aria-hidden="true">
@@ -662,7 +662,7 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
    <p><b>今日</b>先看大盤重點和你要注意的持股、<b>庫存</b>輸入和管理持股、<b>總經</b>看大環境、<b>個股</b>看權值公司、<b>說明</b>看燈號怎麼判斷。</p>
    <div class="gv" aria-hidden="true"><div class="gv-nav"><b>今日</b><span>庫存</span><span>總經</span><span>個股</span><span>說明</span></div></div></section>
   <div class="gtip" style="--i:5"><h4>小提醒</h4><ul>
-   <li>目前只收錄 40 檔台股 ETF，其他代號查不到。</li>
+   <li>目前只有台股和台灣掛牌的 ETF，美股查不到。</li>
    <li>數字和焦點以點開後的來源頁面為準。</li>
    <li>燈號只整理法人買賣超，不代表未來漲跌，也不是買賣建議。</li>
    <li>庫存只存在這台裝置的瀏覽器裡。</li></ul></div>
@@ -680,6 +680,7 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
  <div class="sb" id="sbody"></div>
 </dialog>
 
+<script src="data.js"></script>
 <script>
 {
 const S=[
@@ -861,6 +862,26 @@ function addUS(code,v){
 (()=>{const m=liveRead();for(const [c,v] of Object.entries(m)){if(v&&v.found&&!BY[c])(v.market==='us'?addUS:addLive)(c,v)}})();
 // 靜態版沒有即時資料來源；要接 API 時改寫這個函式
 async function lookup(){throw{code:'unavailable'}}
+// 每日盤後資料（data.js，由 GitHub Actions 更新）
+const DY=window.DAILY||null,md=x=>x.slice(5).replace('-','/').replace(/^0/,'').replace('/0','/');
+const yi=v=>`${v>=0?'買超':'賣超'} ${Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0})} 億元`;
+if(DY){
+ const days=DY.days.map(md),HD=['留意賣壓','買氣延續','法人偏買','方向未明'];
+ for(const [code,[name,chg,rows]] of Object.entries(DY.codes)){
+  const t=rows.map(x=>x[3]),k=classify(t.slice(0,3),chg),d=BY[code]||(BY[code]={code,name,est:null,cmp:null});
+  Object.assign(d,{s:k.s,head:HD[k.s],text:k.why,why:k.why,daily:true});
+  if(chg!=null&&!t.includes(null))R[code]={chg,t,d:rows.map(x=>x.slice(0,3)),days};else delete R[code];
+ }
+ F.length=0;F.push(...Object.entries(DY.codes).filter(([c])=>c.startsWith('00')).map(([c,v])=>[c,v[2][0][3]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]));
+ const x=DY.index,m=DY.money||{},row=M.find(v=>v[0].includes('加權'));
+ row[1]=`${Math.round(x.close).toLocaleString('en-US')} 點`;
+ row[2]=`${days[0]} ${x.diff>=0?'漲':'跌'} ${Math.abs(Math.round(x.diff)).toLocaleString('en-US')} 點${m.foreign!=null?`；外資${yi(m.foreign)}`:''}${m.trust!=null?`，投信${yi(m.trust)}`:''}。`;
+ row[3]=`${days[0]} 收盤`;row[4]='單日漲跌參考就好，搭配法人近三天的方向一起看。';
+ $('stamp').textContent=`${days[0]} 盤後`;
+ const lo=F[F.length-1];
+ $('flowLead').textContent=`${days[0]} 三大法人買賣超（張），只列出你庫存裡買最多和賣最多的。這天全部 ETF 賣最多的是${BY[lo[0]].name}（${lo[0]}），約 ${(Math.abs(lo[1])/1e4).toFixed(1)} 萬張。`;
+}
+const ASOF=DY?`資料日 ${md(DY.days[0])} 收盤後`:'資料日 12/18 收盤後 · 示範資料';
 let mine=D.map(d=>d.code),filter='focus',q='',holdOpen=false,listOpen=false,lastF='focus';
 try{const v=JSON.parse(localStorage.getItem('ark-flow-codes')||'null');if(Array.isArray(v))mine=v.filter(c=>BY[c]);}catch(e){}
 try{if(localStorage.getItem('ark-flow-ob')==='1')$('ob').hidden=true;}catch(e){}
@@ -882,7 +903,7 @@ function PICK(L){
   +`<p class="pk-f">判斷方式：${esc(S[si].rule)}</p>`;
 }
 function asofText(d){
- if(!d.live)return '資料日 12/18 收盤後 · 示範資料';
+ if(!d.live)return ASOF;
  const a=d.asof?`資料日 ${d.asof} ${d.s===4?'美股收盤':'收盤後'}`:'資料日待確認';
  return `${a} · 上網查詢 ${d.at||''}`.trim();
 }
@@ -893,7 +914,7 @@ function digest(L,cnt){
  const ch=(window.CHG||[]).filter(c=>mine.includes(c));
  const ev=M.filter(x=>/下次/.test(x[3])).map(x=>[x[0].replace('政策利率','央行'),x[3].replace(/^下次[^：]*：/,'')]).sort((a,b)=>a[1].localeCompare(b[1],'en',{numeric:true})).slice(0,2).map(([a,b])=>`${esc(a)} ${esc(b)}`).join('、');
  const us=L.filter(d=>d.s===4).length;
- dg.innerHTML=`<div class="dg-h"><span>你的庫存重點</span><small class="num">${esc(L.some(d=>d.live)?'含即時查詢':'資料日 12/18 收盤後')}</small></div>
+ dg.innerHTML=`<div class="dg-h"><span>你的庫存重點</span><small class="num">${esc(L.some(d=>d.live)?'含即時查詢':ASOF)}</small></div>
  <ol class="dg-l">
   <li><i>燈號</i><span>${lamp}${us?`，另有 ${us} 檔美股`:''}。</span></li>
   ${pr.length?`<li><i>先點開</i><span class="dg-c">${pr.map(d=>`<button type="button" data-c="${esc(d.code)}" class="dg-b c${d.s}">${esc(d.name)}</button>`).join('')}</span></li>`:''}
@@ -905,7 +926,7 @@ function render(added=[]){
  const buy=cnt[1]+cnt[2];
  $('ht').textContent=n?`${n} 檔裡，${buy?buy+' 檔法人偏買':'沒有法人偏買的'}，${cnt[0]?cnt[0]+' 檔出現賣壓警訊':'也沒有賣壓警訊'}`:'輸入你的庫存，看看有哪些該注意的';
  $('ht').innerHTML=esc($('ht').textContent).replace(/(\d+)( 檔)/g,'<em>$1</em>$2');
- $('hs').textContent=n?`三大法人買賣超整理成燈號。${cnt[3]} 檔沒有明顯訊號，可以晚點再看。`:'輸入台股 ETF 代號就好。我會幫你挑出今天要注意的那幾檔。';
+ $('hs').textContent=n?`三大法人買賣超整理成燈號。${cnt[3]} 檔沒有明顯訊號，可以晚點再看。`:'輸入台股或 ETF 代號就好。我會幫你挑出今天要注意的那幾檔。';
  $('cta').hidden=!!n;$('storyGo').hidden=!n;storyBtn();$('list-sec').classList.toggle('none',!n);$('meter').hidden=!n;$('legend').hidden=!n;
  $('mine').textContent=`我的庫存 · ${n} 檔`;
  const SH=['賣壓','連買','偏買','觀望','美股'],LIM=6,hide=!holdOpen&&n>LIM?n-LIM:0;
@@ -939,15 +960,15 @@ function render(added=[]){
   ${t.d.map(([a,b,c])=>`<div class="dr"><span class="e e${c}">${E[c]}</span><span><b>${a}</b>${b}</span></div>`).join('')}
   <div class="watch"><b>接下來看</b>　${t.w}</div>
   <div class="ec">${ms.map(c=>`<button data-c="${esc(c)}">${esc(c)} ${esc(BY[c].name)}</button>`).join('')}</div></div>`).join('')||'<div class="empty">你的庫存裡沒有已分類的 ETF。</div>';
- const fx=F.filter(([c])=>mine.includes(c)),mx=Math.max(1,...fx.map(x=>Math.abs(x[1])));
- $('fl').innerHTML=fx.length?fx.map(([c,v])=>bar(`${esc(BY[c]?.name||FN[c]||c)}<small class="num">${esc(c)}</small>`,v,mx)).join(''):'<div class="empty">你的庫存裡沒有今天的前幾名。</div>';
+ const fa=F.filter(([c])=>mine.includes(c)),fx=[...fa.filter(x=>x[1]>0).slice(0,4),...fa.filter(x=>x[1]<0).slice(-4).reverse()],mx=Math.max(1,...fx.map(x=>Math.abs(x[1])));
+ $('fl').innerHTML=fx.length?fx.map(([c,v])=>bar(`${esc(BY[c]?.name||FN[c]||c)}<small class="num">${esc(c)}</small>`,v,mx)).join(''):'<div class="empty">你的庫存裡今天沒有法人買賣超。</div>';
 }
 function bar(label,v,mx){const w=Math.abs(v)/mx*50;return `<div class="dv"><span class="nm">${label}</span><span class="tr"><span class="b" style="--o:${v>=0?'left':'right'};${v>=0?'left:50%':'right:50%'};width:${w}%;background:${v>=0?'var(--buy)':'var(--sell)'}"></span></span><span class="v num ${v>=0?'up':'dn'}">${fmt(v)}</span></div>`}
 
 function openSheet(code){
  const d=BY[code];if(!d)return;
  $('st').textContent=`${d.name} ${d.code}`;
- let h=`<p class="asofbox"><b>${esc(asofText(d))}</b><br>${d.s===4?'美股資料以美東時間收盤為準。':'三大法人買賣超在每天收盤後公布，盤中看到的是前一個交易日的資料。'}${d.live?'':'這是示範用的存檔資料，不是今天的數字。'}</p>${d.nosrc?'<p class="ok">這檔沒找到可以核對的來源頁，所以先不顯示焦點、趨勢和展望。</p>':''}<div><span class="tag ${S[d.s].c}">${S[d.s].n}</span><p style="margin:10px 0 0"><b>${esc(d.head)}</b>${d.focus?(d.why?'，'+esc(d.why):''):'，'+esc(d.text)}</p></div>
+ let h=`<p class="asofbox"><b>${esc(asofText(d))}</b><br>${d.s===4?'美股資料以美東時間收盤為準。':'三大法人買賣超在每天收盤後公布，盤中看到的是前一個交易日的資料。'}${d.live||d.daily?'':'這是示範用的存檔資料，不是今天的數字。'}</p>${d.nosrc?'<p class="ok">這檔沒找到可以核對的來源頁，所以先不顯示焦點、趨勢和展望。</p>':''}<div><span class="tag ${S[d.s].c}">${S[d.s].n}</span><p style="margin:10px 0 0"><b>${esc(d.head)}</b>${d.focus?(d.why?'，'+esc(d.why):''):'，'+esc(d.text)}</p></div>
 ${d.focus?`<div class="focusbox"><h4>近期焦點</h4><p style="margin:0">${esc(d.focus)}</p>${d.trend?`<h4 style="margin-top:12px">未來趨勢</h4><p style="margin:0">${esc(d.trend)}</p>`:''}${d.ceo?`<h4 style="margin-top:12px">經營層展望</h4><p style="margin:0">${esc(d.ceo)}</p>`:''}${!d.trend&&!d.ceo&&d.live?`<p class="cap" style="margin-top:6px">這檔是之前查的，按庫存下方「更新即時資料」可補上未來趨勢和經營層展望。</p>`:''}${d.earn&&d.earn!=='null'?`<p class="cap" style="margin-top:10px">下一次財報或法說會：${esc(d.earn)}</p>`:''}</div>`:''}
  <div><h4>為什麼是「${S[d.s].n}」</h4><p style="margin:0">${S[d.s].rule}</p></div>`;
  const r=R[code];
@@ -959,9 +980,9 @@ ${d.focus?`<div class="focusbox"><h4>近期焦點</h4><p style="margin:0">${esc(
   <div><h4>依規則重算</h4><p style="margin:0">${k.why}結果是「${S[k.s].n}」<span class="ok">${k.s===d.s?'，和上面的燈號一致。':'，和上面的燈號不同，請回報。'}</span></p></div>
   <div><h4>近 ${days.length} 個交易日，三大法人合計（張）</h4>${days.map((v,i)=>bar((r.days||DAYS)[i],v,mx)).join('')}</div>
   <div><h4>${(r.days||DAYS)[0]} 誰在買賣（張）</h4>${['外資','投信','自營商'].map((n,i)=>bar(n,td[i],m2)).join('')}
-  ${td[1]===0?'<p class="cap">投信今天顯示 0，可能是當天資料還沒補齊。</p>':''}<p class="cap">張數由股數換算後四捨五入，合計可能差 1 張。</p></div>`;
+  <p class="cap">張數由股數換算後四捨五入，合計可能差 1 張。</p></div>`;
    if(r.live)h+=`<div><h4>資料來源</h4><p style="margin:0" class="ok">這檔是新增時上網即時查到的，查詢時間 ${esc(r.live.at)}。數字以下面的原始頁面為準，若有出入請以交易所公布為主。</p>${r.live.src.length?`<p class="refs">${r.live.src.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a>${x.date&&x.date!=='null'?`（${esc(String(x.date).slice(0,10))}）`:''}`).join('<br>')}</p>`:''}</div>`;
- }else if(!d.us)h+=`<p class="ok">這檔的逐日明細不在示範資料裡。</p>`;
+ }else if(!d.us)h+=`<p class="ok">這檔沒有完整的買賣超或漲跌資料，先不判斷。</p>`;
  const th=TH[code];
  if(th)h+=`<div><h4>總經怎麼看：${th.n}</h4>${th.d.map(([a,b,c])=>`<div class="dr"><span class="e e${c}">${['','有利','不利','觀察'][c]}</span><span><b>${a}</b>${b}</span></div>`).join('')}<div class="watch"><b>接下來看</b>　${th.w}</div>${th.s.length?`<div class="ec">${th.s.map(k=>`<button data-sk="${k}">個股焦點：${SK[k].n}</button>`).join('')}</div>`:''}</div>`;
  h+=`<div><h4>配息參考</h4><p style="margin:0" class="num">${d.est!=null?`預估明年殖利率 ${d.est.toFixed(2)}%`+(d.cmp?.[0]==='h'?`，高於近五年平均 ${d.cmp[1].toFixed(2)}%，標為「配息高於往年」。`:d.cmp?.[0]==='g'?`，不到 2% 但高於今年至今的 ${d.cmp[1].toFixed(2)}%，標為「低息・配息看增」。`:'。'):'這檔沒有預估殖利率。'}</p><p class="cap">預估值不保證實際配息。</p></div>`;
@@ -988,7 +1009,7 @@ async function addCodes(text,{quiet}={}){
  if(busy)return;
  const raw=[...new Set(String(text).replace(/[０-９Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).split(/[\s,，、;；]+/).map(s=>s.trim().toUpperCase()).filter(Boolean))];
  const m=$('msg'),go=$('go');m.classList.remove('busy');
- if(!raw.length){m.hidden=false;m.textContent='請先輸入代號，例如 0050 或 00919。';$('codes').focus();return}
+ if(!raw.length){m.hidden=false;m.textContent='請先輸入代號，例如 0050 或 2330。';$('codes').focus();return}
  const had=raw.filter(c=>mine.includes(c)),fresh=raw.filter(c=>!mine.includes(c));
  const need=fresh.filter(c=>!BY[c]&&(isTW(c)||isUS(c))),junk=fresh.filter(c=>!BY[c]&&!need.includes(c)),miss=[];let off=false;
  if(need.length){
@@ -1214,11 +1235,11 @@ function mktRender(){
  const tw=g('加權'),sox=g('費城'),fed=g('美國政策'),boj=g('日本');
  const top=F[0],tn=BY[top[0]]?.name||FN[top[0]]||top[0];
  const items=[
-  ['台股',`${tw[1]}，外資買超 253 億元`,tw[4]],
-  ['美股',`費半${sox[1]}，輝達 12/22 被降評跌 4.6%`,sox[4]],
-  ['法人最愛',`${tn} 買超 ${top[1].toLocaleString('en-US')} 張`,'三大法人 12/23 買最多的 ETF。'],
+  ['台股',DY?`${tw[1]}${DY.money?.foreign!=null?'，外資'+yi(DY.money.foreign):''}`:`${tw[1]}，外資買超 253 億元`,DY?tw[2]:tw[4]],
+  ['美股 12/24',`費半${sox[1]}，輝達 12/22 被降評跌 4.6%`,sox[4]],
+  ['法人最愛',`${tn} 買超 ${top[1].toLocaleString('en-US')} 張`,`三大法人 ${DY?md(DY.days[0]):'12/23'} 買最多的 ETF。`],
   ['接下來',`12/31 Fed 會議紀錄、日本央行 1/21–22、FOMC 1/26–27`,fed[4]]];
- $('mkt').innerHTML=`<div class="mkt-h"><span>今日重點</span><small class="num">12/24 盤後</small></div><ul class="mkt-l">${items.map(([a,b,c])=>`<li><i>${a}</i><div><b>${esc(b)}</b><span>${esc(c||'')}</span></div></li>`).join('')}</ul>`;
+ $('mkt').innerHTML=`<div class="mkt-h"><span>今日重點</span><small class="num">${DY?md(DY.days[0]):"12/24"} 盤後</small></div><ul class="mkt-l">${items.map(([a,b,c])=>`<li><i>${a}</i><div><b>${esc(b)}</b><span>${esc(c||'')}</span></div></li>`).join('')}</ul>`;
 }
 mktRender();
 
@@ -1226,10 +1247,10 @@ mktRender();
 // --- 今天的複盤：故事模式（觸發 → 行動 → 每天不同的發現 → 寫下觀察）
 const LV=[[1,'起步'],[3,'見習'],[7,'穩健'],[21,'紀律'],[50,'大師']];
 function level(t){let cur=LV[0],next=LV[1];for(let i=0;i<LV.length;i++){if(t>=LV[i][0]){cur=LV[i];next=LV[i+1]||null}}return{cur,next}}
-function nextUpdate(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));const d=new Date(n);d.setHours(15,0,0,0);
+function nextUpdate(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));const d=new Date(n);d.setHours(16,0,0,0);
  const wk=x=>x.getDay()===0||x.getDay()===6;if(n>=d||wk(d)){do{d.setDate(d.getDate()+1)}while(wk(d))}
  const diff=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
- return diff===0?'今天 15:00':diff===1?'明天 15:00':`週${'日一二三四五六'[d.getDay()]} 15:00`}
+ return diff===0?'今天 16:00':diff===1?'明天 16:00':`週${'日一二三四五六'[d.getDay()]} 16:00`}
 const JK='ark-journal-v1';
 function jGet(){try{return JSON.parse(localStorage.getItem(JK)||'[]')||[]}catch(e){return[]}}
 function jAdd(t){const a=jGet().filter(x=>x.d!==dkey());a.push({d:dkey(),t:t.slice(0,200)});try{localStorage.setItem(JK,JSON.stringify(a.slice(-90)))}catch(e){}}
@@ -1242,7 +1263,7 @@ function storySlides(){
  const ch=(window.CHG||[]).filter(c=>mine.includes(c));
  const j=jGet(),lastJ=j.filter(x=>x.d!==dkey()).slice(-1)[0],todayJ=j.find(x=>x.d===dkey());
  const out=[];
- out.push(`<span class="k">1 · 大盤</span><h2>台股 <em>${esc(tw[1])}</em></h2><div class="row"><i>外資</i><div><b>買超 253 億元</b>${esc(tw[4]||'')}</div></div><div class="row"><i>美股</i><div><b>費半${esc(sox[1])}</b>${esc(sox[4]||'')}</div></div>`);
+ out.push(`<span class="k">1 · 大盤</span><h2>台股 <em>${esc(tw[1])}</em></h2><div class="row"><i>外資</i><div><b>${DY?(DY.money?.foreign!=null?yi(DY.money.foreign):'資料待補'):'買超 253 億元'}</b>${esc(tw[4]||'')}</div></div><div class="row"><i>美股 12/24</i><div><b>費半${esc(sox[1])}</b>${esc(sox[4]||'')}</div></div>`);
  out.push(`<span class="k">2 · 你的燈號</span><h2>${L.length} 檔裡，<em>${warn.length?warn.length+' 檔要留意賣壓':'沒有賣壓警訊'}</em></h2><p>${cnt[1]} 檔法人連買、${cnt[2]} 檔法人偏買、${cnt[3]} 檔沒有明顯訊號。</p>${warn.length?`<p>要留意：${warn.slice(0,4).map(d=>`<span class="chipx">${esc(d.name)}</span>`).join('')}</p>`:''}${ch.length?`<div class="row"><i>有變化</i><div><b>跟上次比，${ch.length} 檔燈號變了</b>${ch.slice(0,3).map(c=>esc(BY[c].name)).join('、')}</div></div>`:`${buy.length?`<p>法人在買：${buy.slice(0,4).map(d=>`<span class="chipx">${esc(d.name)}</span>`).join('')}</p>`:''}`}`);
  if(pick)out.push(`<span class="k">3 · 今天抽到的一檔</span><h2>${esc(pick.name)} <em class="num">${esc(pick.code)}</em></h2><p><b>${esc(pick.head)}</b>，${esc(pick.focus||pick.text)}</p><p style="font-size:13px;opacity:.75">${esc(asofText(pick))}</p><button type="button" class="lnkx" data-st-open="${esc(pick.code)}">看完整理由 →</button>`);
  out.push(`<span class="k">4 · 今日一詞</span><h2><em>${esc(wod)}</em></h2><p>${esc(GL[wod])}</p>`);
@@ -1255,7 +1276,7 @@ function storyEnd(){
  const v=ritGet(),t=v.total||1,{cur,next}=level(t);
  const pct=next?Math.min(100,Math.round((t-cur[0])/(next[0]-cur[0])*100)):100;
  const bursts=RM?'':`<div class="burst2">${Array.from({length:16},(_,i)=>{const a=i/16*Math.PI*2,d=60+((i*37)%30);return `<i style="--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;animation-delay:${(i%5)*.03}s"></i>`}).join('')}</div>`;
- return `${bursts}<span class="k">完成</span><h2>今天的複盤完成了</h2><div class="big num">${t}</div><p>累積複盤天數${v.streak>1?`，連續 ${v.streak} 天`:''}</p><span class="lv">${cur[1]}</span>${next?`<div class="meterx"><span style="width:${pct}%"></span></div><p style="font-size:13px;opacity:.8">再複盤 ${next[0]-t} 天升到「${next[1]}」</p>`:''}<p style="margin-top:14px">下次新資料：<b>${nextUpdate()}</b>收盤後。到時候再花 1 分鐘看看有什麼變化。</p>`;
+ return `${bursts}<span class="k">完成</span><h2>今天的複盤完成了</h2><div class="big num">${t}</div><p>累積複盤天數${v.streak>1?`，連續 ${v.streak} 天`:''}</p><span class="lv">${cur[1]}</span>${next?`<div class="meterx"><span style="width:${pct}%"></span></div><p style="font-size:13px;opacity:.8">再複盤 ${next[0]-t} 天升到「${next[1]}」</p>`:''}<p style="margin-top:14px">下次新資料：<b>${nextUpdate()}</b> 左右。到時候再花 1 分鐘看看有什麼變化。</p>`;
 }
 function storyShow(i){
  const nt=$('stNote');if(nt&&nt.value.trim())jAdd(nt.value.trim());
@@ -1267,7 +1288,7 @@ function storyShow(i){
 }
 function storyOpen(){SL=storySlides();const d=$('story');if(d.showModal)d.showModal();else d.setAttribute('open','');storyShow(0)}
 function storyClose(){const nt=$('stNote');if(nt&&nt.value.trim())jAdd(nt.value.trim());const d=$('story');d.close?d.close():d.removeAttribute('open');storyBtn()}
-function storyBtn(){const v=ritGet(),done=['f','o','l'].every(k=>v.done[k]);$('storyGo').classList.toggle('done',done);$('storyGoT').textContent=done?'今天已完成，再看一次':'開始今天的複盤';$('nextup').innerHTML=mine.length?`下次新資料：<b>${nextUpdate()}</b>收盤後`:''}
+function storyBtn(){const v=ritGet(),done=['f','o','l'].every(k=>v.done[k]);$('storyGo').classList.toggle('done',done);$('storyGoT').textContent=done?'今天已完成，再看一次':'開始今天的複盤';$('nextup').innerHTML=mine.length?`下次新資料：<b>${nextUpdate()} 左右</b>`:''}
 $('storyGo').onclick=storyOpen;$('stX').onclick=storyClose;$('stPrev').onclick=()=>storyShow(si-1);
 $('stNext').onclick=()=>{if(SL[si]==='END'){storyClose();return}storyShow(si+1)};
 $('stBody').addEventListener('click',e=>{const b=e.target.closest('[data-st-open]');if(b){storyClose();openSheet(b.dataset.stOpen)}});
