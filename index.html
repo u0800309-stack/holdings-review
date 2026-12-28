@@ -667,13 +667,13 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
   <section class="gs" style="--i:1"><span class="gn">2</span><h4>清單會一直往下加</h4>
    <p>每加一檔就排到最後一行，下面附一句<b>重點</b>。不要的按 <b>×</b> 移除。</p>
    <div class="gv" aria-hidden="true">
-    <div class="gv-row"><i>1</i><span><b>006208 富邦台50</b><em>股價略偏強、買盤跟上</em></span><span class="hl hl2">偏買</span><u>×</u></div>
+    <div class="gv-row"><i>1</i><span><b>006208 富邦台50</b><em>買超延續</em></span><span class="hl hl2">偏買</span><u>×</u></div>
     <div class="gv-row new"><i>2</i><span><b>00941 中信上游半導體</b><em>短線偏強</em></span><span class="hl hl1">連買</span><u>×</u></div></div></section>
   <section class="gs" style="--i:2"><span class="gn">3</span><h4>看燈號，先挑要注意的</h4>
    <p>上方色條和數字卡是今天的燈號分布。<b>點數字或色條</b>，那幾檔就直接展開。</p>
    <div class="gv" aria-hidden="true">
     <div class="gv-m"><span style="flex:1;background:var(--warn)"></span><span style="flex:2;background:var(--buy)"></span><span style="flex:3;background:var(--buy2)"></span><span style="flex:5;background:var(--gray)"></span></div>
-    <dl class="gv-l"><dt><span class="tag t0">賣壓警訊</span></dt><dd>法人連三天賣、股價又跌，或大漲時法人反而在賣</dd>
+    <dl class="gv-l"><dt><span class="tag t0">法人偏賣</span></dt><dd>法人連三天賣、股價又跌，或大漲時法人反而在賣</dd>
      <dt><span class="tag t1">法人連買</span></dt><dd>法人連三天買超，股價小漲</dd>
      <dt><span class="tag t2">法人偏買</span></dt><dd>今天和近三天合計都是買超</dd>
      <dt><span class="tag t3">沒有明顯訊號</span></dt><dd>方向不一致，可以晚點再看</dd></dl></div></section>
@@ -707,7 +707,7 @@ nav.tab button[aria-current=true] svg{color:var(--gold)}
 <script>
 {
 const S=[
- {n:'賣壓警訊',c:'t0',col:'var(--warn)',rule:'連三天賣超且今天跌至少 1%；或今天大漲至少 3%，但今天和三天合計都在賣。'},
+ {n:'法人偏賣',c:'t0',col:'var(--warn)',rule:'連三天賣超且今天跌至少 1%；或今天大漲至少 3%，但今天和三天合計都在賣。'},
  {n:'法人連買',c:'t1',col:'var(--buy)',rule:'連三天買超，今天小漲（大於 0%、小於 2%）。'},
  {n:'法人偏買',c:'t2',col:'var(--buy2)',rule:'今天和三天合計都是買超，股價持平或上漲，但不符合「法人連買」。'},
  {n:'沒有明顯訊號',c:'t3',col:'var(--gray)',rule:'不符合上面任何一項，或資料不足、過舊。'},
@@ -727,7 +727,7 @@ const D=[
 ['00965','元大航太防衛科技',2,'短線偏強','法人三天都買超，留意外資能否延續這股買氣。'],
 ['00949','復華日本龍頭',2,'股價略偏強','買盤比前一天弱，留意收盤能否守住 19.20 元。',16.01],
 ['00938','凱基優選30',2,'股價略偏強','買盤比前一天弱，留意收盤能否守住 22.78 元。',4.81],
-['006208','富邦台50',2,'股價略偏強、買盤跟上','自營商買得最多，留意買超能否延續。',4.27,['h',2.70]],
+['006208','富邦台50',2,'買超延續','自營商買得最多，留意買超能否延續。',4.27,['h',2.70]],
 ['00981A','主動統一台股增長',3,'短線偏弱','外資在買卻沒把股價拉回來，先看能否止跌。',8.58],
 ['00876','元大全球5G',3,'股價偏強、買盤回溫','法人近三天合計仍未買超，留意自營商會不會繼續買。'],
 ['00920','富邦ESG綠色電力',3,'股價偏強但買盤轉弱','法人由買轉賣，留意自營商是否繼續賣超。',0.98],
@@ -863,7 +863,7 @@ function addLive(code,v){
  const chg=typeof v.chg==='number'&&isFinite(v.chg)&&Math.abs(v.chg)<=11?Math.round(v.chg*100)/100:null;
  const k=classify(t.length===3?t:[null,null,null],chg);
  const dates=(Array.isArray(v.dates)?v.dates:[]).slice(0,3).map(x=>String(x||'').slice(0,10));
- const HD=['留意賣壓','買氣延續','法人偏買','方向未明'];
+ const HD=['法人偏賣','買超延續','法人偏買','方向未明'];
  const name=String(v.name||code).slice(0,24);
  const srcOk=(Array.isArray(v.sources)?v.sources:[]).some(x=>x&&/^https:\/\//.test(x.url));const focus=srcOk&&typeof v.focus==='string'?v.focus.trim().slice(0,90):'',trend=srcOk&&typeof v.trend==='string'?v.trend.trim().slice(0,100):'',ceo=srcOk&&typeof v.ceo==='string'?v.ceo.trim().slice(0,100):'';
  const d={code,name,s:k.s,head:HD[k.s],focus,trend,ceo,nosrc:!srcOk,asof:dates[0]?dates[0].replace(/^\d{4}[-/]0?/,'').replace(/[-/]0?/,'/'):'',at:v.at||'',why:k.why,earn:typeof v.earn==='string'?v.earn.slice(0,24):null,text:focus||k.why.replace(/。$/,'')+(dates[0]?`（${dates[0].replace(/^\d{4}[-/]0?/,'').replace(/[-/]0?/,'/')} 盤後，即時查詢）`:'（即時查詢）'),est:null,cmp:null,live:true};
@@ -889,7 +889,7 @@ async function lookup(){throw{code:'unavailable'}}
 const DY=window.DAILY||null,md=x=>x.slice(5).replace('-','/').replace(/^0/,'').replace('/0','/');
 const yi=v=>`${v>=0?'買超':'賣超'} ${Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0})} 億元`;
 if(DY){
- const days=DY.days.map(md),HD=['留意賣壓','買氣延續','法人偏買','方向未明'];
+ const days=DY.days.map(md),HD=['法人偏賣','買超延續','法人偏買','方向未明'];
  for(const [code,[name,chg,rows]] of Object.entries(DY.codes)){
   const t=rows.map(x=>x[3]),k=classify(t.slice(0,3),chg),d=BY[code]||(BY[code]={code,name,est:null,cmp:null});
   Object.assign(d,{s:k.s,head:HD[k.s],text:k.why,why:k.why,daily:true});
@@ -934,7 +934,7 @@ function asofText(d){
 function digest(L,cnt){
  const dg=$('dg');if(!L.length){dg.hidden=true;return}dg.hidden=false;
  const pr=L.filter(d=>d.s<3).sort((a,b)=>a.s-b.s).slice(0,3);
- const lamp=[cnt[0]?`<b class="dg-w">${cnt[0]} 檔賣壓警訊</b>`:'沒有賣壓警訊',cnt[1]?`${cnt[1]} 檔法人連買`:'',cnt[2]?`${cnt[2]} 檔法人偏買`:''].filter(Boolean).join('、');
+ const lamp=[cnt[0]?`<b class="dg-w">${cnt[0]} 檔法人偏賣</b>`:'沒有法人偏賣的標的',cnt[1]?`${cnt[1]} 檔法人連買`:'',cnt[2]?`${cnt[2]} 檔法人偏買`:''].filter(Boolean).join('、');
  const ch=(window.CHG||[]).filter(c=>mine.includes(c));
  const ev=M.filter(x=>/下次/.test(x[3])).map(x=>[x[0].replace('政策利率','央行'),x[3].replace(/^下次[^：]*：/,'')]).sort((a,b)=>a[1].localeCompare(b[1],'en',{numeric:true})).slice(0,2).map(([a,b])=>`${esc(a)} ${esc(b)}`).join('、');
  const us=L.filter(d=>d.s===4).length;
@@ -948,12 +948,12 @@ function digest(L,cnt){
 function render(added=[]){
  const L=mine.map(c=>BY[c]),n=L.length,cnt=[0,1,2,3].map(i=>L.filter(d=>d.s===i).length);
  const buy=cnt[1]+cnt[2];
- $('ht').textContent=n?`${n} 檔裡，${buy?buy+' 檔法人偏買':'沒有法人偏買的'}，${cnt[0]?cnt[0]+' 檔出現賣壓警訊':'也沒有賣壓警訊'}`:'輸入你的庫存，看看有哪些該注意的';
+ $('ht').textContent=n?`${n} 檔裡，${buy?buy+' 檔法人偏買':'沒有法人偏買的'}，${cnt[0]?cnt[0]+' 檔法人偏賣':'沒有法人偏賣的'}`:'輸入你的庫存，看看有哪些該注意的';
  $('ht').innerHTML=esc($('ht').textContent).replace(/(\d+)( 檔)/g,'<em>$1</em>$2');
  $('hs').textContent=n?`三大法人買賣超整理成燈號。${cnt[3]} 檔沒有明顯訊號，可以晚點再看。`:'輸入台股或 ETF 代號就好。我會幫你挑出今天要注意的那幾檔。';
  $('cta').hidden=!!n;$('storyGo').hidden=!n;storyBtn();$('list-sec').classList.toggle('none',!n);$('meter').hidden=!n;$('legend').hidden=!n;
  $('mine').textContent=`我的庫存 · ${n} 檔`;
- const SH=['賣壓','連買','偏買','觀望','美股'],LIM=6,hide=!holdOpen&&n>LIM?n-LIM:0;
+ const SH=['偏賣','連買','偏買','觀望','美股'],LIM=6,hide=!holdOpen&&n>LIM?n-LIM:0;
  $('hmore').hidden=n<=LIM;$('hmore').textContent=hide?`顯示前面 ${hide} 檔 ▴`:`收合清單 ▾`;
  $('hold').innerHTML=n?mine.map((c,i)=>{if(i<hide)return '';const d=BY[c];return `<li${added.includes(c)?' class="new"':''}><span class="hn num">${i+1}</span><button type="button" class="hb" data-c="${esc(c)}"><span class="hm">${esc(d.name)}</span><span class="hc num">${esc(c)}</span><span class="hf">${esc(d.focus||d.head)}</span></button><span class="hl hl${d.s}" title="${esc(S[d.s].n)}">${SH[d.s]}</span><button type="button" class="rm" data-rm="${esc(c)}" aria-label="從庫存移除 ${esc(c)}">×</button></li>`}).join(''):'<li class="hold-empty">還沒有庫存。輸入代號按「新增」，或按「帶入範例」。</li>';
  $('rf').hidden=!mine.some(c=>BY[c]?.live);
@@ -978,7 +978,7 @@ function render(added=[]){
   <span class="p"><b>${esc(d.head)}</b>，${esc(d.text)}</span>
   <span class="cs num">${esc(asofText(d))}</span>
   <span class="cf"><span class="div num">${d.est!=null?'預估殖利率 '+d.est.toFixed(2)+'%'+(d.cmp?' · '+yieldTag(d):''):'沒有預估殖利率'}</span><span class="more">看理由 →</span></span></button>`).join('')
-  :`<div class="empty">${!n?'還沒有持股。<br><button type="button" class="pill sm" data-goinp>去加入持股</button>':filter==='s0'?'今天沒有賣壓警訊。':filter==='focus'?'今天這幾檔都沒有明顯訊號，可以點「全部」看每一檔。':'這個分類目前沒有標的。'}</div>`;
+  :`<div class="empty">${!n?'還沒有持股。<br><button type="button" class="pill sm" data-goinp>去加入持股</button>':filter==='s0'?'今天沒有法人偏賣的標的。':filter==='focus'?'今天這幾檔都沒有明顯訊號，可以點「全部」看每一檔。':'這個分類目前沒有標的。'}</div>`;
  const E=['','有利','不利','觀察'];
  $('themes').innerHTML=T.map(t=>({t,mine:t.e.filter(c=>mine.includes(c))})).filter(x=>x.mine.length).map(({t,mine:ms})=>`<div class="th"><h3>${t.n}<span class="code num">${ms.length} 檔</span></h3>
   ${t.d.map(([a,b,c])=>`<div class="dr"><span class="e e${c}">${E[c]}</span><span><b>${a}</b>${b}</span></div>`).join('')}
@@ -1123,7 +1123,7 @@ function flowMap(){
 function fmTheme(k){
  const t=T.find(x=>x.k===k),hs=t.e.filter(c=>mine.includes(c)&&BY[c]),EN=['','有利','不利','觀察'];
  const ms=MS.map((n,i)=>{const rows=t.d.filter(([a])=>MK[i].some(w=>a.includes(w)));return rows.length?{n,eff:rows[0][2]}:null}).filter(Boolean);
- const SH=['賣壓','連買','偏買','觀望','美股'];
+ const SH=['偏賣','連買','偏買','觀望','美股'];
  const box=$('fmPick');box.hidden=false;
  box.innerHTML=`<div class="fp-h"><b>${esc(t.n)} · ${hs.length} 檔</b><button type="button" class="pk-x" data-fp-x>收起</button></div>
  ${ms.length?`<p class="fp-m">${ms.map(x=>`<span class="e e${x.eff}">${EN[x.eff]}</span>${esc(x.n)}`).join('　')}</p>`:''}
@@ -1288,7 +1288,7 @@ function storySlides(){
  const j=jGet(),lastJ=j.filter(x=>x.d!==dkey()).slice(-1)[0],todayJ=j.find(x=>x.d===dkey());
  const out=[];
  out.push(`<span class="k">1 · 大盤</span><h2>台股 <em>${esc(tw[1])}</em></h2><div class="row"><i>外資</i><div><b>${DY?(DY.money?.foreign!=null?yi(DY.money.foreign):'資料待補'):'買超 253 億元'}</b>${esc(tw[4]||'')}</div></div><div class="row"><i>美股 12/24</i><div><b>費半${esc(sox[1])}</b>${esc(sox[4]||'')}</div></div>`);
- out.push(`<span class="k">2 · 你的燈號</span><h2>${L.length} 檔裡，<em>${warn.length?warn.length+' 檔要留意賣壓':'沒有賣壓警訊'}</em></h2><p>${cnt[1]} 檔法人連買、${cnt[2]} 檔法人偏買、${cnt[3]} 檔沒有明顯訊號。</p>${warn.length?`<p>要留意：${warn.slice(0,4).map(d=>`<span class="chipx">${esc(d.name)}</span>`).join('')}</p>`:''}${ch.length?`<div class="row"><i>有變化</i><div><b>跟上次比，${ch.length} 檔燈號變了</b>${ch.slice(0,3).map(c=>esc(BY[c].name)).join('、')}</div></div>`:`${buy.length?`<p>法人在買：${buy.slice(0,4).map(d=>`<span class="chipx">${esc(d.name)}</span>`).join('')}</p>`:''}`}`);
+ out.push(`<span class="k">2 · 你的燈號</span><h2>${L.length} 檔裡，<em>${warn.length?warn.length+' 檔法人偏賣':'沒有法人偏賣的標的'}</em></h2><p>${cnt[1]} 檔法人連買、${cnt[2]} 檔法人偏買、${cnt[3]} 檔沒有明顯訊號。</p>${warn.length?`<p>要留意：${warn.slice(0,4).map(d=>`<span class="chipx">${esc(d.name)}</span>`).join('')}</p>`:''}${ch.length?`<div class="row"><i>有變化</i><div><b>跟上次比，${ch.length} 檔燈號變了</b>${ch.slice(0,3).map(c=>esc(BY[c].name)).join('、')}</div></div>`:`${buy.length?`<p>法人在買：${buy.slice(0,4).map(d=>`<span class="chipx">${esc(d.name)}</span>`).join('')}</p>`:''}`}`);
  if(pick)out.push(`<span class="k">3 · 今天抽到的一檔</span><h2>${esc(pick.name)} <em class="num">${esc(pick.code)}</em></h2><p><b>${esc(pick.head)}</b>，${esc(pick.focus||pick.text)}</p><p style="font-size:13px;opacity:.75">${esc(asofText(pick))}</p><button type="button" class="lnkx" data-st-open="${esc(pick.code)}">看完整理由 →</button>`);
  out.push(`<span class="k">4 · 今日一詞</span><h2><em>${esc(wod)}</em></h2><p>${esc(GL[wod])}</p>`);
  out.push(`<span class="k">5 · 寫一句今天的觀察</span><h2>今天你注意到什麼？</h2><textarea id="stNote" maxlength="200" placeholder="例如：外資連三天買半導體，我先不追，等月營收">${esc(todayJ?todayJ.t:'')}</textarea>${lastJ?`<p style="margin-top:12px;font-size:13.5px;opacity:.8">你在 ${esc(lastJ.d.slice(5).replace('-','/'))} 寫過：「${esc(lastJ.t)}」</p>`:'<p style="margin-top:12px;font-size:13.5px;opacity:.75">寫下來的觀察會留著，下次複盤可以回頭對照。</p>'}`);
@@ -1310,7 +1310,7 @@ function shareText(names,note){
  const day=DY?md(DY.days[0]):'12/18',j=jGet().find(x=>x.d===dkey());
  return [`【庫存複盤】${day} 盤後`,DY?`台股 ${tw[1]}（${DY.index.diff>=0?'漲':'跌'} ${Math.abs(Math.round(DY.index.diff)).toLocaleString('en-US')} 點）${DY.money?.foreign!=null?`，外資${yi(DY.money.foreign)}`:''}`:'','',
   `我的 ${L.length} 檔庫存：`,row('🟠',0),row('🔴',1),row('🩷',2),`⚪ ${S[3].n} ${by(3).length} 檔`,
-  ...(()=>{const v=insight(names),a=v.filter(x=>x[0]!=='提醒').slice(0,3);return a.length?['','可以怎麼解讀：',...a.map(x=>'・'+x[1])]:[]})(),
+  ...(()=>{const v=insight(names),a=v.filter(x=>x[0]!=='補充').slice(0,3);return a.length?['','可以怎麼解讀：',...a.map(x=>'・'+x[1])]:[]})(),
   note&&j?`\n我的觀察：${j.t}`:'','','以上是依公開資料整理的觀察，不是買賣建議。'].filter((x,i,a)=>x!==''||(a[i-1]&&a[i-1]!=='')).join('\n');
 }
 // 解讀當天數字。只描述資料可能代表什麼，不下定論、不建議買賣
@@ -1320,19 +1320,19 @@ function insight(names){
  if(DY&&DY.money?.foreign!=null){
   const f=DY.money.foreign,up=DY.index.diff>=0,big=Math.abs(f)>=100,same=(f>=0)===up;
   out.push(['大盤',big
-   ?(same?`指數${up?'上漲':'回檔'}，外資也站在${f>=0?'買':'賣'}方，資金和價格的方向大致一致，後續可以留意力道會不會延續。`
-         :`指數${up?'上漲':'回檔'}，外資卻是${f>=0?'買超':'賣超'}，兩邊看法可能有些分歧，通常需要多看幾天才比較清楚。`)
+   ?(same?`指數${up?'上漲':'回檔'}，外資同樣是${f>=0?'買超':'賣超'}，兩者方向大致一致，後續可以再看是否延續。`
+         :`指數${up?'上漲':'回檔'}，外資卻是${f>=0?'買超':'賣超'}，兩者方向不太一樣，通常多看幾天會比較清楚。`)
    :`外資${f>=0?'買超':'賣超'}的金額不算大，方向性可能還不明確，單日數字參考就好。`]);
  }
  if(has.length>2){
   const a=has.filter(d=>R[d.code].t[0]>0).length,b=has.filter(d=>R[d.code].t[0]<0).length;
-  out.push(['庫存',`今天法人買超 ${a} 檔、賣超 ${b} 檔，${a>=b*3&&a?'目前以買方為主':b>=a*3&&b?'目前以賣方為主':a>=b*1.5?'買方稍微多一些':b>=a*1.5?'賣方稍微多一些':'買賣大致相當'}${(warn.length+buy.length)/L.length<=.3?'；多數標的還沒有連續的方向，可能比較像觀望或輪動的階段':''}。`]);
+  out.push(['庫存',`今天法人買超 ${a} 檔、賣超 ${b} 檔，${a>=b*3&&a?'目前買超的檔數較多':b>=a*3&&b?'目前賣超的檔數較多':a>=b*1.5?'買超的檔數稍多':b>=a*1.5?'賣超的檔數稍多':'兩邊檔數相近'}${(warn.length+buy.length)/L.length<=.3?'；多數標的還沒有連續的方向，可能處於觀望或輪動的階段':''}。`]);
  }
  if(warn.length){const q=warn.filter(d=>R[d.code]),sm=q.length&&q.every(d=>s3(d)<SMALL);
-  out.push(['賣壓',`${names?nm(warn)+(warn.length>2?` 等 ${warn.length} 檔`:''):'亮賣壓警訊的標的'}${sm?'近三天的賣超張數不多，訊號的參考性可能有限，先當作提醒就好':'的賣壓值得多留意，但賣超也可能來自調節或避險，不一定代表看壞'}。`])}
+  out.push(['賣超',`${names?nm(warn)+(warn.length>2?`等 ${warn.length} 檔`:'')+'':'近期偏賣超的標的'}${names?'，':'，'}${sm?'近三天有小幅賣超，張數不多，參考性可能有限':'近三天賣超的張數相對多一些，可能和部位調整或避險有關，不一定反映對後市的看法'}，可以再多觀察幾天。`])}
  if(buy.length){const q=buy.filter(d=>R[d.code]),sm=q.length&&q.every(d=>s3(d)<SMALL),few=q.filter(d=>s3(d)<SMALL).length,th=[...new Set(buy.map(d=>TH[d.code]?.n).filter(Boolean))].slice(0,3);
-  out.push(['買盤',`${names&&th.length?`買盤落在${th.join('、')}，`:''}${sm?'不過張數都不大，現在談趨勢可能還太早':`${few?`其中 ${few} 檔的張數不多，參考性可能有限；`:''}可以觀察接下來幾天買超是否延續，再看比較像短線進出還是持續布局`}。`])}
- if(L.some(d=>d.code.startsWith('00')))out.push(['提醒','ETF 的法人買賣超常包含自營商造市和避險，不一定等於看多或看空，建議搭配自己的持有目的和原本的計畫一起看。']);
+  out.push(['買超',`${names&&th.length?`近期買超的標的，類型包含${th.join('、')}`:'近期有幾檔呈現買超'}${sm?'；張數都不大，參考性可能有限':few?`；其中 ${few} 檔張數不多，參考性可能有限`:''}。後續可以再看買超是否延續。`])}
+ if(L.some(d=>d.code.startsWith('00')))out.push(['補充','ETF 的法人買賣超，常包含自營商造市和避險的部位，不一定代表對後市的看法，可以搭配自己的持有目的和原本的計畫一起參考。']);
  return out;
 }
 // 依當天資料寫成一篇文章；每一句都來自燈號和買賣超，不寫預測
@@ -1345,13 +1345,13 @@ function articleText(names,note){
  const P=[`${day} 庫存複盤｜${lit===L.length?`${lit} 檔都亮燈`:lit?`${L.length} 檔裡，先看這 ${lit} 檔`:`${L.length} 檔都沒有明顯訊號`}`,''];
  if(DY){const f=DY.money?.foreign,g=DY.money?.trust;P.push(`今天台股收在 ${tw[1]}，${DY.index.diff>=0?'漲':'跌'} ${n(Math.round(DY.index.diff))} 點。${f!=null?`外資${yi(f)}${g!=null?`，投信${yi(g)}`:''}。`:''}`,'')}
  P.push(`我的 ${L.length} 檔庫存，${lit===L.length?'今天全部亮燈。':lit?`有 ${lit} 檔亮燈，其他 ${L.length-lit} 檔沒有明顯訊號，可以晚點再看。`:'法人的方向都不明顯，可以先觀察。'}`,'');
- if(warn.length)P.push(`【先留意：賣壓警訊 ${warn.length} 檔】`,...(names?list(warn):[]),...(names?[]:['法人近期偏賣，可以先看這幾檔。']),'');
- if(buy.length)P.push(`【法人在買：${buy.length} 檔】`,...(names?list(buy):['法人近期偏買，可以看買盤是否延續。']),'');
+ if(warn.length)P.push(`【法人偏賣：${warn.length} 檔】`,...(names?list(warn):[]),...(names?[]:['法人近期偏賣，可以先看這幾檔。']),'');
+ if(buy.length)P.push(`【法人連買與偏買：${buy.length} 檔】`,...(names?list(buy):['法人近期偏買，可以看買超是否延續。']),'');
  if(names){const m=L.filter(d=>R[d.code]).map(d=>[d,R[d.code].t[0]]).sort((a,b)=>b[1]-a[1]),hi=m[0],lo=m[m.length-1];
   if(m.length>1&&(hi[1]>0||lo[1]<0))P.push('【今天法人動作最大】',...(hi[1]>0?[`・買最多：${hi[0].name}，${n(hi[1])} 張`]:[]),...(lo[1]<0?[`・賣最多：${lo[0].name}，${n(lo[1])} 張`]:[]),'')}
  if(j)P.push('【我的觀察】',j.t,'');
  const ins=insight(names);if(ins.length)P.push('【可以怎麼解讀】',...ins.map(([k,t])=>`・${k}：${t}`),'');
- P.push('【下次複盤可以留意】',...(warn.length?['・亮賣壓警訊的，法人賣超有沒有減少']:[]),...(buy.length?['・法人在買的，買超能不能延續']:[]),...(lit?[]:['・有沒有新的燈號亮起來']),'','以上是依公開資料整理的觀察，可能隨後續資料改變，不是買賣建議。');
+ P.push('【下次複盤可以留意】',...(warn.length?['・近期賣超的標的，賣超有沒有放緩']:[]),...(buy.length?['・近期買超的標的，買超是否延續']:[]),...(lit?[]:['・有沒有新的燈號亮起來']),'','以上是依公開資料整理的觀察，可能隨後續資料改變，不是買賣建議。');
  return P.join('\n');
 }
 const PROMO='想做更深度的複盤，可以找奶雞哥當你的擺渡人，編號 J00003。';
@@ -1373,7 +1373,7 @@ async function sharePic(names,note){
  const wrap=(t,f,w)=>{g.font=f;const out=[];for(const p of String(t).split('\n')){let l='';for(const ch of p){if(g.measureText(l+ch).width>w&&l&&!'，。；、：！？）」'.includes(ch)){out.push(l);l=ch}else l+=ch}out.push(l)}return out};
  const ln=rows.map(r=>{g.font=`400 34px ${NF}`;const items=r.a.slice(0,8).map(d=>`${d.name} ${d.code}`),o=[];let l='';items.forEach(it=>{const n=l?l+'、'+it:it;if(l&&g.measureText(n).width>IW-30){o.push(l+'、');l=it}else l=n});o.push(l+(r.a.length>8?` 等 ${r.a.length} 檔`:''));return{...r,o}});
  const nl=j?wrap(j.t,`400 34px ${NF}`,IW-72):[];
- const vi=insight(names).filter(x=>x[0]!=='提醒').slice(0,4).map(([k,t])=>({k,o:wrap(t,`400 33px ${NF}`,IW-150)}));
+ const vi=insight(names).filter(x=>x[0]!=='補充').slice(0,4).map(([k,t])=>({k,o:wrap(t,`400 33px ${NF}`,IW-150)}));
  let H=700;if(vi.length)H+=100+vi.reduce((a,v)=>a+v.o.length*48+18,0);ln.forEach(r=>H+=68+r.o.length*50+16);if(nl.length)H+=130+nl.length*52;H=Math.max(1080,H+150);
  c.width=W;c.height=H;
  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#134740');bg.addColorStop(1,'#08221e');g.fillStyle=bg;g.fillRect(0,0,W,H);
@@ -1385,7 +1385,7 @@ async function sharePic(names,note){
  if(DY){const w=(g.font=`700 44px ${NF}`,g.measureText(`台股 ${tw[1]}`).width),up=DY.index.diff>=0;T(`${up?'漲':'跌'} ${Math.abs(Math.round(DY.index.diff)).toLocaleString('en-US')} 點`,X+w+26,250,`700 38px ${NF}`,up?'#ff8a7e':'#5fd6a3');
   if(DY.money?.foreign!=null)T(`外資${yi(DY.money.foreign)}`,W-X,250,`400 36px ${NF}`,'#cfe0db','right')}
  T(`我的 ${L.length} 檔庫存`,X,352,`700 40px ${NF}`,'#d4ad62');
- const bw=(IW-60)/4;[0,1,2,3].forEach(k=>{const x=X+k*(bw+20);box(x,384,bw,216,28,'rgba(255,255,255,.08)');T(String(by(k).length),x+bw/2,500,`700 92px ${SF}`,by(k).length?COL[k]:'rgba(255,255,255,.4)','center');T(['賣壓警訊','法人連買','法人偏買','沒有訊號'][k],x+bw/2,562,`700 32px ${NF}`,'#e6efec','center')});
+ const bw=(IW-60)/4;[0,1,2,3].forEach(k=>{const x=X+k*(bw+20);box(x,384,bw,216,28,'rgba(255,255,255,.08)');T(String(by(k).length),x+bw/2,500,`700 92px ${SF}`,by(k).length?COL[k]:'rgba(255,255,255,.4)','center');T(['法人偏賣','法人連買','法人偏買','沒有訊號'][k],x+bw/2,562,`700 32px ${NF}`,'#e6efec','center')});
  let y=690;
  ln.forEach(r=>{g.beginPath();g.arc(X+13,y-13,13,0,7);g.fillStyle=COL[r.k];g.fill();T(S[r.k].n,X+42,y,`700 38px ${NF}`,'#fff');y+=58;r.o.forEach(t=>{T(t,X+42,y,`400 34px ${NF}`,'#d6e4e0');y+=50});y+=26});
  if(vi.length){g.fillStyle='rgba(255,255,255,.16)';g.fillRect(X,y-30,IW,2);y+=38;T('可以怎麼解讀',X,y,`700 38px ${SF}`,'#d4ad62');y+=62;vi.forEach(v=>{T(v.k,X,y,`700 33px ${NF}`,'#fff');v.o.forEach(t=>{T(t,X+110,y,`400 33px ${NF}`,'#d6e4e0');y+=48});y+=18});y+=22}
