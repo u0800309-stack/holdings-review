@@ -5,6 +5,8 @@ on:
     - cron: "37 8 * * 1-5"
     - cron: "23 9 * * 1-5"
     - cron: "7 10 * * 1-5"
+    - cron: "41 11 * * 1-5" # GitHub 排程常延遲，多排幾次當備援
+    - cron: "13 14 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: write
