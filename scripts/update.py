@@ -177,6 +177,20 @@ def main():
     if have == today.isoformat() and "--force" not in sys.argv:
         print("今天的資料已經更新過了")
         return
+    # 已經有最近一個交易日的資料，就不用再抓
+    want_day = today if now.hour >= 15 else today - dt.timedelta(days=1)
+    while want_day.weekday() > 4:
+        want_day -= dt.timedelta(days=1)
+    early = today.weekday() < 5 and (13, 30) <= (now.hour, now.minute) < (16, 3)
+    if have and have >= want_day.isoformat() and not early and "--force" not in sys.argv:
+        print("目前已是最近一個交易日的資料", have)
+        return
+    # GitHub 排程常晚好幾個小時，所以排滿整天；下午剛好被叫起來的那一次，等到 4 點再抓
+    if early and "--now" not in sys.argv:
+        target = now.replace(hour=16, minute=3, second=0, microsecond=0)
+        print("等到下午 4 點再抓", flush=True)
+        time.sleep((target - now).total_seconds())
+        now = dt.datetime.now(TZ)
     # 開盤日下午：法人資料可能晚幾分鐘才公布，最多等一小時
     if today.weekday() < 5 and now.hour >= 15:
         for i in range(12):
@@ -198,9 +212,9 @@ def main():
                 otc_codes |= o.keys() - t.keys()
         d -= dt.timedelta(days=1)
     if len(days) < 3:
-        sys.exit("交易日資料不足 3 天，保留原本的資料")
+        raise SystemExit("交易日資料不足 3 天，保留原本的資料")
     last = days[0][0]
-    if have == last.isoformat() and "--force" not in sys.argv:
+    if have and last.isoformat() <= have and "--force" not in sys.argv:
         print("沒有新的交易日，不更新")
         return
     price = twse_price(last)
@@ -230,5 +244,5 @@ def main():
 
 
 if __name__ == "__main__":
-    sync_sample()
     main()
+    sync_sample()
