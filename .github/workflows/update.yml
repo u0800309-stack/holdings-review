@@ -1,27 +1,23 @@
 name: 每日盤後更新
 on:
-  schedule: # UTC；台灣時間為平日 15:52、16:37、17:23、18:07，已更新就會跳過；庫存代號每次都同步
-    - cron: "52 7 * * 1-5"
-    - cron: "37 8 * * 1-5"
-    - cron: "23 9 * * 1-5"
-    - cron: "7 10 * * 1-5"
-    - cron: "41 11 * * 1-5" # GitHub 排程常延遲，多排幾次當備援
-    - cron: "13 14 * * 1-5"
+  schedule: # GitHub 排程常晚好幾個小時，所以每小時排一次；已更新就馬上結束
+    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: daily-update
+concurrency: daily-${{ github.event_name }}
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u scripts/update.py
+      - run: python3 -u scripts/update.py ${{ github.event_name == 'workflow_dispatch' && '--now' || '' }}
       - run: |
-          git add .
+          git add data.js sample.js
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "更新盤後資料"
+          git pull --rebase -X theirs
           git push
